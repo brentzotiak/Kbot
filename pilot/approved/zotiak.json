@@ -18,7 +18,8 @@
         "How much is Kiln?", "Kiln price", "Kiln pricing", "What does Kiln cost?", "How much does Kiln cost?",
         "Is Kiln free?", "What's the price of Kiln?", "How much is the app?", "Is Kiln a subscription?",
         "Is there a subscription?", "One-time or subscription?", "Is Kiln one-time or subscription?",
-        "Is there a monthly fee?", "Do I have to pay monthly?", "Is it a subscription?"
+        "Is there a monthly fee?", "Do I have to pay monthly?", "Is it a subscription?",
+        "what's included in the $5", "is it $5 a month"
       ],
       "excerpt": "Kiln · The desktop app, one price · $5. Pay once. Keep it.",
       "answer": "Zotiak lists the Kiln desktop app at $5, paid once. Optional model packs are sold separately."
@@ -29,7 +30,8 @@
         "Does it work offline?", "Does Kiln work offline?", "Can I use Kiln offline?", "Is Kiln offline?",
         "Does Kiln need internet?", "Does Kiln run locally?", "Is Kiln private?", "Can I run it without internet?",
         "Can I run Kiln without internet?", "Does it work without a connection?", "Does anything leave my machine?",
-        "Is Kiln private / does anything leave my machine?"
+        "Is Kiln private / does anything leave my machine?",
+        "do the packs need internet", "is my data sent anywhere"
       ],
       "excerpt": "The app and the packs run offline on your machine, and nothing stops working when a server of mine goes away.",
       "answer": "Kiln and its packs work offline on your own machine once installed."
@@ -41,7 +43,7 @@
         "Is Kiln available for Windows?", "When will Kiln launch?", "Join the waitlist", "How do I join the waitlist?",
         "How do I get on the waitlist?", "When is the Windows build out?", "How do I download Kiln?", "Sign me up",
         "When does Kiln come out?", "When is Kiln released?", "How can I try Kiln?",
-        "Where do I sign up?", "How do I stay updated?"
+        "Where do I sign up?", "How do I stay updated?", "is kiln out yet?"
       ],
       "excerpt": "Get Kiln when it's ready. One email when the Windows build ships. No spam, no newsletter.",
       "answer": "The site offers a notification for the Windows build. Sign up to get one email when it ships."
@@ -75,7 +77,8 @@
         "How much is a custom LLM?", "Custom LLM for task automation",
         "How much does custom training run?", "What is the price of custom training?",
         "What does a custom model cost?", "How much for a custom model?", "What do I get for $499?",
-        "Can you build me a model?", "Do you do custom work?"
+        "Can you build me a model?", "Do you do custom work?",
+        "how much is the task automation model", "tell me more about the custom model for invoices"
       ],
       "excerpt": "From $499, and you get the model, the pack and the recipe to retrain it.",
       "answer": "Zotiak lists custom task training from $499, including the model, pack and retraining recipe."

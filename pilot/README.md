@@ -36,13 +36,29 @@ and restores it in the WSGI environment for links, not route matching.
   queues via `/kbot/ask` or `POST /kbot/handoff`. The latter always requires
   an explicit request, which can include a topic. Contact is optional; only
   `.test` or `example.com`, `example.org`, `example.net` addresses are accepted.
-  A UUID `request_id` makes retries idempotent. `business_id` cannot switch sites.
+  `business_id` cannot switch sites.
 - `GET /kbot/inbox` returns the latest 100 requests as JSON, or HTML for browsers.
   Use fictional details only. Data and the budget live in `KBOT_PILOT_DIR/inbox.sqlite3`.
 - Startup, `python -m pilot.seed_demo` and `GET /kbot/refresh` rebuild the
   approved index from `pilot/approved/zotiak.json`. Update the revision, evidence,
   approved wording and question variants together after review. Refresh is
   manual, not a live crawl. It does not delete inbox entries or reset the budget.
+
+## Request IDs for API callers
+
+`request_id` is optional. Omit it to let the server generate a fresh
+`handoff_id` for each save. For safe retries, generate a UUID before the
+first call and reuse it with the same question and contact, for example:
+
+```json
+{"question":"Please call me","request_id":"c6055109-60fd-47ea-b4ba-08ed90a99753"}
+```
+
+`POST /kbot/handoff` and any `POST /kbot/ask` that queues a request
+(explicit human request or unanswered question with a test contact) validate
+the ID before saving. A non-UUID such as `curl-123` returns HTTP 400
+`Invalid request ID.` and saves nothing. Reusing an ID with different
+request details returns 409. An `/ask` that does not queue ignores the ID.
 
 ## Optional API phrasing
 
