@@ -31,10 +31,14 @@ def initialize():
             );
             CREATE TABLE IF NOT EXISTS handoffs (
                 id TEXT PRIMARY KEY, business_id TEXT NOT NULL, question TEXT NOT NULL,
-                created_at TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'queued'
+                contact TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'queued'
             );
             CREATE INDEX IF NOT EXISTS handoffs_business_idx ON handoffs(business_id);
         """)
+        columns = {row["name"] for row in db.execute("PRAGMA table_info(handoffs)")}
+        if "contact" not in columns:
+            db.execute("ALTER TABLE handoffs ADD COLUMN contact TEXT NOT NULL DEFAULT ''")
 
 
 def refresh():

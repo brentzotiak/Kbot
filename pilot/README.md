@@ -18,9 +18,13 @@ The pilot exposes `GET /kbot/refresh`, `POST /kbot/ask` with JSON
 `GET /kbot/inbox?business_id=...`. The server's `/kbot-pilot/` prefix is
 stripped by the reverse proxy and represented by WSGI `SCRIPT_NAME`.
 
-Approved passages and their source URLs must be added to the tenant's
-`passages` table; only passages for the requested business are searched. A
-greeting returns a simple greeting, an explicit human request is queued, and
-unmatched questions return a contact fallback. `/kbot/refresh` currently
-reports indexed-passage count; scheduled crawling/index refresh is not
-implemented in this pilot code.
+Run `.venv/bin/python -m pilot.seed_demo` once to insert the idempotent demo
+business and approved Zotiak passages sourced from the published homepage.
+Other approved passages and their
+source URLs must be added to the tenant's `passages` table; only passages for
+the requested business are searched. A greeting returns a simple greeting,
+an explicit human request is queued, and unmatched questions return a contact
+fallback. `/kbot/refresh` currently reports indexed-passage count only.
+Refresh is manual: there is no fetch, crawl, or automatic weekly refresh in
+this pilot. Human handoffs may include an optional test contact string;
+nothing is emailed or sent externally. Phrase generation is not implemented.

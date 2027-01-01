@@ -5,6 +5,7 @@ from uuid import uuid4
 import pytest
 
 from pilot.kbot_pilot import create_app
+from pilot.seed_demo import main as seed_demo
 
 
 @pytest.fixture
@@ -74,13 +75,14 @@ def test_greeting_does_not_queue(client, text):
     "I need a person", "Please connect me with an agent", "I’d like to speak with a real person",
 ])
 def test_explicit_human_request_queues_handoff(client, question):
-    request_human = client.post("/kbot/ask", json={"question": question})
+    request_human = client.post("/kbot/ask", json={"question": question, "contact": "test@example.com"})
     assert request_human.status_code == 200
     assert request_human.json["handoff"] is True
 
     inbox = client.get("/kbot/inbox")
     assert len(inbox.json["items"]) == 1
     assert inbox.json["items"][0]["question"] == question
+    assert inbox.json["items"][0]["contact"] == "test@example.com"
     assert inbox.json["items"][0]["id"] == request_human.json["handoff_id"]
 
 
@@ -96,12 +98,13 @@ def test_no_cross_business_answers(client, gym):
 
 
 def test_inbox_read_returns_only_selected_business(client, gym, tmp_path):
-    assert client.post("/kbot/handoff", json={"question": "Please call me"}).status_code == 201
+    assert client.post("/kbot/handoff", json={"question": "Please call me", "contact": "test@example.com"}).status_code == 201
     assert gym.test_client().post("/kbot/handoff", json={"question": "Need a person"}).status_code == 201
     reopened = create_app({"TESTING": True}).test_client()
     inbox = reopened.get("/kbot/inbox")
     assert inbox.cache_control.no_store
     assert [item["question"] for item in inbox.json["items"]] == ["Please call me"]
+    assert inbox.json["items"][0]["contact"] == "test@example.com"
     assert list(tmp_path.glob("*.sqlite3")) == [tmp_path / "inbox.sqlite3"]
 
 
@@ -117,6 +120,27 @@ def test_non_test_address_never_queued(client):
     assert client.post("/kbot/handoff", json={"question": "Call me", "email": "someone@zotiak.ai"}).status_code == 400
     assert client.post("/kbot/ask", json={"question": "Human please someone@zotiak.ai"}).status_code == 400
     assert client.get("/kbot/inbox").json["items"] == []
+
+
+def test_handoff_contact_is_optional_and_validation_is_safe(client):
+    assert client.post("/kbot/handoff", json={"question": "Need a person"}).status_code == 201
+    assert client.get("/kbot/inbox").json["items"][0]["contact"] == ""
+    for contact in (["bad"], "real@zotiak.ai", "test@example.com.org", "a" * 201 + "@example.com"):
+        payload = {"question": "Need a person", "contact": contact}
+        assert client.post("/kbot/handoff", json=payload).status_code == 400
+    assert len(client.get("/kbot/inbox").json["items"]) == 1
+
+
+def test_demo_seed_is_idempotent_and_serves_approved_answers(app, client):
+    seed_demo()
+    seed_demo()
+    count = client.get("/kbot/refresh")
+    answer = client.post("/kbot/ask", json={"question": "What does Zotiak do?"})
+    assert count.json["indexed_passages"] == len(json.loads(
+        app.config["APPROVED_FILE"].read_text(encoding="utf-8")
+    )["facts"])
+    assert answer.json["source"] == "https://zotiak.ai/#kiln"
+    assert "zotiak" in answer.json["answer"].lower()
 
 
 def test_refresh_rebuilds_index_and_preserves_last_good_answers(gym):
@@ -146,6 +170,8 @@ def test_get_refresh_and_ask_json_contract(client):
 
     assert refresh.status_code == 200
     assert refresh.json["status"] == "ok"
+    assert "checked_at" in refresh.json
+    assert "refreshed_at" not in refresh.json
     assert ask.status_code == 200
 
 
@@ -156,6 +182,9 @@ def test_demo_page_keeps_external_mount_prefix(app):
     assert response.status_code == 200
     assert 'src="/kbot-pilot/kbot/widget.js"' in response.text
     assert 'href="/kbot-pilot/kbot/contact"' in response.text
+    assert "Refresh is manual" in response.text
+    assert "no website crawl or automatic refresh" in response.text
+    assert "Phrase generation is not implemented" in response.text
 
 
 def test_ask_requires_question_string(client):

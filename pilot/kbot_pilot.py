@@ -32,19 +32,19 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def _queue_handoff(business, data, question):
+def _queue_handoff(business, data, question, contact):
     try:
         key = str(uuid.UUID(str(data["request_id"]))) if "request_id" in data else str(uuid.uuid4())
     except ValueError:
         return jsonify(error="Invalid request ID."), 400
     with storage.database() as db:
         inserted = db.execute(
-            "INSERT INTO handoffs (id, business_id, question, created_at) VALUES (?, ?, ?, ?) "
-            "ON CONFLICT(id) DO NOTHING", (key, business, question, _utc_now()),
+            "INSERT INTO handoffs (id, business_id, question, contact, created_at) VALUES (?, ?, ?, ?, ?) "
+            "ON CONFLICT(id) DO NOTHING", (key, business, question, contact, _utc_now()),
         )
         if not inserted.rowcount and not db.execute(
-            "SELECT 1 FROM handoffs WHERE id=? AND business_id=? AND question=?",
-            (key, business, question),
+            "SELECT 1 FROM handoffs WHERE id=? AND business_id=? AND question=? AND contact=?",
+            (key, business, question, contact),
         ).fetchone():
             return jsonify(error="Request ID already used."), 409
     return jsonify(
@@ -84,6 +84,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         prefix = request.script_root.rstrip("/")
         return f"""<!doctype html><html><head><meta charset=utf-8><title>KBOT pilot</title></head>
         <body><h1>KBOT pilot</h1><p>Demo widget page.</p>
+        <p>Refresh is manual; no website crawl or automatic refresh runs. Phrase generation is not implemented.</p>
         <div id="kbot"></div><script async src="{prefix}/kbot/widget.js" data-business-id="{business}"></script>
         <p><a href="{prefix}/kbot/contact">Contact the business</a></p></body></html>"""
 
@@ -102,7 +103,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error):
             return jsonify(error="Refresh failed. Previous index retained."), 503
         return jsonify(status="ok", indexed_passages=site["count"],
-                       revision=site["revision"], refreshed_at=_utc_now())
+                       revision=site["revision"], checked_at=_utc_now(), mode="approved_snapshot")
 
     @app.post("/kbot/ask")
     @app.post("/kbot/handoff", endpoint="handoff")
@@ -115,14 +116,16 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         question = data["question"].strip()
         if not 1 <= len(question) <= 500:
             return jsonify(error="Enter a question of up to 500 characters."), 400
-        if ("email" in data and not TEST_EMAIL.fullmatch(str(data["email"]))) or any(
-            "@" in word and not TEST_EMAIL.fullmatch(word) for word in question.split()
-        ):
+        contact = data.get("contact", data.get("email", ""))
+        if not isinstance(contact, str) or len(contact) > 200:
+            return jsonify(error="Invalid test contact."), 400
+        contact = contact.strip()
+        if (contact and not TEST_EMAIL.fullmatch(contact)) or "@" in question:
             return jsonify(error="Use test addresses only, e.g. alex@example.com."), 400
 
         text = storage.normalize(question)
         if HUMAN_REQUEST_RE.fullmatch(text):
-            return _queue_handoff(business, data, question)
+            return _queue_handoff(business, data, question, contact)
         if request.endpoint == "handoff":
             return jsonify(error="An explicit request for a person is required."), 400
         if GREETING_RE.fullmatch(text):
@@ -138,7 +141,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     def inbox():
         with storage.database() as conn:
             rows = conn.execute(
-                "SELECT id, question, created_at, status FROM handoffs WHERE business_id = ? "
+                "SELECT id, question, contact, created_at, status FROM handoffs WHERE business_id = ? "
                 "ORDER BY created_at DESC LIMIT 100", (business,),
             ).fetchall()
         response = jsonify(items=[dict(row) for row in rows])
