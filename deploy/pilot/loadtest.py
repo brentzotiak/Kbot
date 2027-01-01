@@ -52,10 +52,10 @@ def cpu_ticks():
     return sum(int(x) for x in parts), int(parts[3]) + int(parts[4])
 
 
-def service_mem_kb():
+def service_mem_mb():
     try:
         v = subprocess_out(["systemctl", "show", "-p", "MemoryCurrent", "--value", SERVICE])
-        return None if v in ("", "[not set]") else int(v) // 1024
+        return None if v in ("", "[not set]") else int(v) // (1024 * 1024)
     except Exception:
         return None
 
@@ -83,7 +83,7 @@ class Sampler(threading.Thread):
         while not self.stop.is_set():
             m = meminfo()
             self.min_available_kb = min(self.min_available_kb or m["MemAvailable"], m["MemAvailable"])
-            sm = service_mem_kb()
+            sm = service_mem_mb()
             if sm:
                 self.max_service_kb = max(self.max_service_kb, sm)
             ticks, now = cpu_ticks(), time.time()
@@ -211,7 +211,7 @@ def main():
     print(f"latency s: p50={pct(lats,50):.3f} p95={pct(lats,95):.3f} max={max(lats):.3f}")
     print(f"box MemAvailable: before={sampler.base_available_kb/1024:.0f} MB  min={sampler.min_available_kb/1024:.0f} MB  now={m['MemAvailable']/1024:.0f} MB")
     print(f"swap used: before={sampler.base_swap_used_kb/1024:.0f} MB  now={(m['SwapTotal']-m['SwapFree'])/1024:.0f} MB")
-    print(f"service memory peak: {sampler.max_service_kb:.0f} MB (cap 256 MB)")
+    print(f"service memory peak: {sampler.max_service_kb:.0f} MB (MemoryCurrent, cap 256 MB)")
     print(f"box CPU peak: {sampler.max_cpu_pct:.0f}% of 1 vCPU")
     print(f"load average now: {os.getloadavg()}")
 
