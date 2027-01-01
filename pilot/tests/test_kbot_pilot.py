@@ -49,6 +49,8 @@ def test_verified_answer_includes_source_link(gym):
     "How much is Kiln in 2030?", "Do you have human agents?", "I do not want to talk to a human",
     "I don't need a human", "Is there a manager discount?", "What are your support hours?",
     "Someone?", "A manager", "Never call me",
+    "Is Kiln available for Mac?", "What OS does Kiln run on?", "Does Kiln work on Windows?",
+    "Are you ChatGPT?", "What model are you?", "Who made you?", "How much?", "What is the price?",
 ])
 def test_missing_evidence_offers_contact(client, question):
     response = client.post("/kbot/ask", json={"question": question})
@@ -230,19 +232,32 @@ def test_verified_pilot_prices(client):
         "Can I run it without internet?", "Can I use Kiln offline?", "Does it work without a connection?",
         "Is Kiln private?", "Does anything leave my machine?", "Is Kiln private / does anything leave my machine?",
     ]),
-    ("How much is Kiln?", ["How much does kiln cost?", "Is there a subscription?", "One-time or subscription?"]),
+    ("How much is Kiln?", [
+        "How much does kiln cost?", "Is there a subscription?", "One-time or subscription?",
+        "Is there a monthly fee?", "Do I have to pay monthly?", "Is it a subscription?",
+    ]),
     ("How much are packs?", [
         "How much are the model packs?", "Price for the model packs", "How much do the packs cost?",
         "What are the Kiln packs?", "How much do model packs cost?",
+        "Tell me about the price of the packs please", "Tell me about the packs",
+        "What packs are there?", "Are there model packs?",
     ]),
     ("Do you offer custom training?", [
         "How much does custom training cost?", "How much is custom training?", "What is the $499 option?",
         "How do I request a custom model?", "How much is a custom LLM?", "Custom LLM for task automation",
+        "How much does custom training run?", "What is the price of custom training?",
+        "What does a custom model cost?", "How much for a custom model?", "What do I get for $499?",
+        "Can you build me a model?", "Do you do custom work?",
     ]),
     ("How do I get Kiln?", [
         "How do I get on the waitlist?", "When is the Windows build out?", "How do I download Kiln?", "Sign me up",
+        "When does Kiln come out?", "When is Kiln released?", "How can I try Kiln?",
+        "Where do I sign up?", "How do I stay updated?",
     ]),
-    ("How can I contact Zotiak?", ["What is your email address?", "Who do I email?", "How do I reach Brent?"]),
+    ("How can I contact Zotiak?", [
+        "What is your email address?", "Who do I email?", "How do I reach Brent?",
+        "What is Zotiak's email?", "How do I get in touch?", "Contact information",
+    ]),
 ])
 def test_conversation_variants_match_approved_answer_and_source(client, canonical, variants):
     approved = client.post("/kbot/ask", json={"question": canonical}).json
@@ -254,7 +269,7 @@ def test_conversation_variants_match_approved_answer_and_source(client, canonica
 
 
 @pytest.mark.parametrize("question", [
-    "Is this a real person?", "Am I talking to a bot?", "Is this a bot?", "Are you a human?",
+    "Is this a real person?", "Am I talking to a bot?", "Is this a bot?", "Are you a human?", "What is this bot?",
 ])
 def test_identity_is_disclosed_without_escalation(client, question):
     result = client.post("/kbot/ask", json={"question": question, "contact": "alex@example.org"}).json
