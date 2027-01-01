@@ -1,5 +1,5 @@
 """Gunicorn entry point used by the pilot systemd service."""
 
-from pilot.kbot_pilot import create_app
+from pilot.wsgi import app
 
-app = create_app()
+__all__ = ["app"]
