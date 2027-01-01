@@ -1,0 +1,13 @@
+# Secrets — never commit
+.env
+*.env
+*key*.env
+*key*.txt
+*api*.txt
+*API*.txt
+*.key
+
+# Python / build
+__pycache__/
+*.pyc
+node_modules/

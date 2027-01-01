@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBOT Tier 1 Test Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            min-height: 50px;
+        }
+        .response.success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .response.error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .response.escalate {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        .status {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .status.online {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        .status.offline {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .examples {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+        }
+        .example-link {
+            display: inline-block;
+            margin: 5px;
+            padding: 5px 10px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .example-link:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 KBOT Tier 1 Customer Service Bot</h1>
+        <p>Test the KBOT integration with real websites and questions.</p>
+        
+        <div id="status" class="status">
+            Checking KBOT status...
+        </div>
+        
+        <form id="kbotForm">
+            <div class="form-group">
+                <label for="website_url">Website URL:</label>
+                <input type="url" id="website_url" name="website_url" 
+                       placeholder="https://example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="question">Customer Question:</label>
+                <textarea id="question" name="question" rows="3" 
+                          placeholder="What are your hours?" required></textarea>
+            </div>
+            
+            <button type="submit" id="submitBtn">Ask KBOT 🚀</button>
+        </form>
+        
+        <div id="response" class="response" style="display: none;"></div>
+        
+        <div class="examples">
+            <h3>Quick Test Examples:</h3>
+            <a href="#" class="example-link" onclick="setExample('https://www.crossroadsfitness.com/', 'What are your hours?')">Crossroads Hours</a>
+            <a href="#" class="example-link" onclick="setExample('https://www.crossroadsfitness.com/', 'How much does membership cost?')">Crossroads Pricing</a>
+            <a href="#" class="example-link" onclick="setExample('https://zonefitnessgj.com/', 'What is your phone number?')">Zone Fitness Contact</a>
+            <a href="#" class="example-link" onclick="setExample('https://altitudepediatrics.com/', 'What services do you offer?')">Altitude Services</a>
+            <a href="#" class="example-link" onclick="setExample('https://www.pcpgj.com/', 'What locations do you have?')">PCP Locations</a>
+        </div>
+    </div>
+
+    <script>
+        // Check KBOT status on page load
+        async function checkStatus() {
+            try {
+                const response = await fetch('/api/kbot/status');
+                const status = await response.json();
+                
+                const statusDiv = document.getElementById('status');
+                if (status.status === 'online') {
+                    statusDiv.className = 'status online';
+                    statusDiv.innerHTML = `✅ KBOT Online - Tier ${status.tier} | JINA: ${status.jina_api_configured ? '✅' : '❌'} | OpenRouter: ${status.openrouter_api_configured ? '✅' : '❌'}`;
+                } else {
+                    statusDiv.className = 'status offline';
+                    statusDiv.innerHTML = `❌ KBOT Offline - ${status.error || 'Configuration error'}`;
+                }
+            } catch (error) {
+                const statusDiv = document.getElementById('status');
+                statusDiv.className = 'status offline';
+                statusDiv.innerHTML = `❌ Cannot connect to KBOT service`;
+            }
+        }
+        
+        // Set example values
+        function setExample(url, question) {
+            document.getElementById('website_url').value = url;
+            document.getElementById('question').value = question;
+        }
+        
+        // Handle form submission
+        document.getElementById('kbotForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const responseDiv = document.getElementById('response');
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing... 🤔';
+            
+            responseDiv.style.display = 'block';
+            responseDiv.className = 'response';
+            responseDiv.innerHTML = 'KBOT is thinking... 🧠';
+            
+            try {
+                const formData = new FormData(e.target);
+                const data = {
+                    website_url: formData.get('website_url'),
+                    question: formData.get('question')
+                };
+                
+                const response = await fetch('/api/kbot/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    responseDiv.className = result.escalate ? 'response escalate' : 'response success';
+                    responseDiv.innerHTML = `
+                        <strong>🤖 KBOT Response:</strong><br>
+                        ${result.response}<br><br>
+                        ${result.escalate ? '<em>⚠️ This response triggered escalation to human support.</em>' : '<em>✅ Question answered successfully.</em>'}
+                    `;
+                } else {
+                    responseDiv.className = 'response error';
+                    responseDiv.innerHTML = `
+                        <strong>❌ Error:</strong><br>
+                        ${result.response || result.error}<br><br>
+                        <em>Please try again or contact support.</em>
+                    `;
+                }
+                
+            } catch (error) {
+                responseDiv.className = 'response error';
+                responseDiv.innerHTML = `
+                    <strong>❌ Network Error:</strong><br>
+                    Failed to connect to KBOT service.<br><br>
+                    <em>Please check your connection and try again.</em>
+                `;
+            } finally {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Ask KBOT 🚀';
+            }
+        });
+        
+        // Check status when page loads
+        checkStatus();
+    </script>
+</body>
+</html>

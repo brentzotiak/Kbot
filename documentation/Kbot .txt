@@ -1,0 +1,2406 @@
+# KBOT BY ZOTIAK
+
+## AI Customer Service That Actually Works
+
+## Complete Product Documentation
+
+## November 28, 2025
+
+-----
+
+# 🎯 PRODUCT IDENTITY
+
+```
+PRODUCT NAME: Kbot
+COMPANY: Zotiak
+TAGLINE: "AI Customer Service That Actually Works"
+
+URL: kbot.zotiak.ai
+ADMIN URL: admin.kbot.zotiak.ai
+WIDGET URL: widget.kbot.zotiak.ai
+API URL: api.kbot.zotiak.ai
+
+WHY "KBOT"?
+├─ K from Zotiak (the "K" sound)
+├─ Short, memorable
+├─ Tech-forward
+├─ Easy to say and type
+└─ Available as subdomain
+```
+
+-----
+
+# 💰 COMPETITIVE PRICING ANALYSIS
+
+## What Competitors Charge
+
+```
+ENTERPRISE TIER (Big Boys):
+═══════════════════════════════════════════════════════════════════════════
+
+INTERCOM
+├─ Essential: $39/seat/month + $0.99/resolution
+├─ Advanced: $99/seat/month + $0.99/resolution
+├─ Expert: $139/seat/month + $0.99/resolution
+├─ Example: 10 agents + 2000 resolutions = $2,370/month
+└─ EXPENSIVE AF for small businesses
+
+DRIFT
+├─ Premium: $2,500/month (!)
+├─ Advanced: Custom pricing
+├─ Enterprise: Custom pricing
+└─ WAY out of reach for SMBs
+
+ZENDESK
+├─ Suite Team: $55/agent/month
+├─ Suite Growth: $89/agent/month
+├─ Suite Professional: $115/agent/month
+├─ Answer Bot: Additional cost
+├─ Example: 5 agents + bot = $700+/month
+└─ Complex, expensive
+
+MID-MARKET TIER:
+═══════════════════════════════════════════════════════════════════════════
+
+TIDIO
+├─ Free: Limited (50 conversations)
+├─ Starter: $29/month
+├─ Communicator: $25/user/month
+├─ Chatbots: $29/month
+├─ Tidio+: $394+/month
+├─ Lyro AI: Add-on (extra cost)
+└─ Gets expensive with AI features
+
+FRESHDESK
+├─ Free: Very limited
+├─ Growth: $15/agent/month
+├─ Pro: $49/agent/month
+├─ Enterprise: $79/agent/month
+└─ Chatbot = Freddy AI = extra cost
+
+CHATBOT.COM
+├─ Starter: $52/month (1 active bot, 1000 chats)
+├─ Team: $142/month (5 bots, 5000 chats)
+├─ Business: $424/month (unlimited bots, 25000 chats)
+├─ Enterprise: Custom
+└─ Per-chat overage: $0.05/chat
+
+BUDGET TIER:
+═══════════════════════════════════════════════════════════════════════════
+
+CHATTY
+├─ Basic: $19.99/month
+├─ Pro: $49.99/month
+├─ Plus: $199.99/month
+└─ E-commerce focused
+
+BOEI
+├─ Starter: €21/month (~$23)
+├─ Business: €149/month (~$165)
+└─ Unlimited conversations (flat rate)
+
+KOMMUNICATE
+├─ Lite: $100/month
+├─ Advanced: $200/month
+├─ Business: Custom
+└─ Mid-range option
+```
+
+## The Market Gap
+
+```
+PROBLEM WE SOLVE:
+═══════════════════════════════════════════════════════════════════════════
+
+EXPENSIVE OPTIONS (Intercom, Drift, Zendesk):
+├─ Great features
+├─ Way too expensive for small businesses
+├─ Per-resolution pricing = unpredictable costs
+├─ $500-2500+/month for basic functionality
+└─ SMBs can't afford this
+
+CHEAP OPTIONS (Basic chatbots):
+├─ Affordable
+├─ Rule-based only (dumb bots)
+├─ No live search (gets outdated)
+├─ Limited integrations
+├─ "I don't know" responses constantly
+└─ Customers hate them
+
+OUR SWEET SPOT:
+├─ Premium AI features (Claude-powered)
+├─ Live internet search (always current)
+├─ Smart escalation (knows when to stop)
+├─ Zendesk integration (easy adoption)
+├─ Flat monthly pricing (predictable)
+├─ $29-99/month range
+└─ 10x better than budget bots, 10x cheaper than enterprise
+```
+
+## Kbot Pricing Strategy
+
+```
+═══════════════════════════════════════════════════════════════════════════
+KBOT PRICING - COMPETITIVE & PROFITABLE
+═══════════════════════════════════════════════════════════════════════════
+
+TIER 1: KBOT STARTER - $29/month
+─────────────────────────────────
+✅ AI trained on your website (auto-scrape)
+✅ Live internet search (always current) ← UNIQUE VALUE
+✅ Smart escalation detection
+✅ 500 conversations/month
+✅ Basic analytics
+✅ Email support
+✅ Embeddable chat widget
+✅ Mobile responsive
+
+COMPARE TO:
+├─ Tidio Starter: $29/month (no AI, no live search)
+├─ ChatBot Starter: $52/month (1000 chats, no live search)
+├─ Intercom Essential: $39/seat + $0.99/resolution = $$$
+└─ WE WIN: Same price, better features
+
+
+TIER 2: KBOT PRO - $79/month
+─────────────────────────────────
+Everything in Starter, plus:
+✅ 2,000 conversations/month
+✅ Zendesk integration
+✅ Slack notifications
+✅ Custom escalation policies
+✅ Priority support
+✅ Advanced analytics
+✅ Team access (3 users)
+✅ Custom branding
+
+COMPARE TO:
+├─ Tidio Chatbots + Communicator: $54+/month (no Zendesk)
+├─ ChatBot Team: $142/month (5000 chats)
+├─ Kommunicate Lite: $100/month
+├─ Intercom: $99/seat + resolutions = $200+/month
+└─ WE WIN: Better value, includes Zendesk
+
+
+TIER 3: KBOT BUSINESS - $149/month
+─────────────────────────────────
+Everything in Pro, plus:
+✅ Unlimited conversations
+✅ API access
+✅ Webhook support
+✅ White-label option
+✅ Custom integrations
+✅ Dedicated support
+✅ Team access (10 users)
+✅ SLA guarantee
+✅ Priority feature requests
+
+COMPARE TO:
+├─ Boei Business: €149/month (~$165)
+├─ Kommunicate Advanced: $200/month
+├─ ChatBot Business: $424/month
+├─ Intercom Advanced: $99/seat + resolutions = $300+/month
+└─ WE WIN: Unlimited convos, better AI
+
+
+ENTERPRISE: KBOT ENTERPRISE - Custom
+─────────────────────────────────
+For high-volume businesses:
+✅ Everything in Business
+✅ Custom SLA
+✅ Dedicated account manager
+✅ Custom AI training
+✅ On-premise option (if needed)
+✅ SSO/SAML
+✅ Advanced security features
+✅ Custom contracts
+
+Starting at: $499/month
+Contact sales for quote
+```
+
+## Why This Pricing Works
+
+```
+OUR COSTS PER CUSTOMER:
+═══════════════════════════════════════════════════════════════════════════
+
+TIER 1 ($29/month):
+├─ Anthropic API: ~$3-8/month (Context OS filters most queries)
+├─ ICP hosting: ~$1/month
+├─ PostgreSQL: ~$0.50/month
+├─ Email (Resend): ~$0.10/month
+├─ Total cost: ~$5-10/month
+├─ Profit: ~$19-24/month (66-83% margin)
+└─ SUSTAINABLE ✅
+
+TIER 2 ($79/month):
+├─ Higher usage: ~$10-20/month
+├─ Total cost: ~$12-22/month
+├─ Profit: ~$57-67/month (72-85% margin)
+└─ VERY PROFITABLE ✅
+
+TIER 3 ($149/month):
+├─ Unlimited usage: ~$20-40/month
+├─ Total cost: ~$25-45/month
+├─ Profit: ~$104-124/month (70-83% margin)
+└─ HIGHLY PROFITABLE ✅
+
+
+WHY WE CAN BE CHEAPER THAN COMPETITORS:
+═══════════════════════════════════════════════════════════════════════════
+
+1. CONTEXT OS (ICP/WASM) = FREE BEHAVIOR LOGIC
+   └─ Competitors run everything through their LLM = expensive
+   └─ We filter 70%+ of queries with free ICP logic
+   └─ Only call Anthropic when actually needed
+
+2. ICP HOSTING = CHEAP
+   └─ Competitors pay AWS/GCP prices
+   └─ We use ICP canisters (way cheaper at scale)
+
+3. NO SEAT-BASED PRICING
+   └─ Competitors charge per-agent
+   └─ We charge flat rate = better for customers
+
+4. NO PER-RESOLUTION PRICING
+   └─ Competitors (Intercom) charge $0.99/resolution
+   └─ We include everything in flat rate
+   └─ Customers love predictable costs
+
+
+BREAK-EVEN ANALYSIS:
+═══════════════════════════════════════════════════════════════════════════
+
+Fixed costs:
+├─ DO Droplet: $24/month
+├─ Domain/SSL: ~$2/month
+├─ Total fixed: ~$26/month
+
+Break-even: 1 Tier 1 customer ($29) covers fixed costs
+Profit starts: Customer #2
+
+Target Year 1:
+├─ 100 Tier 1 customers = $2,900/month revenue
+├─ 30 Tier 2 customers = $2,370/month revenue
+├─ 10 Tier 3 customers = $1,490/month revenue
+├─ Total MRR: $6,760/month
+├─ Costs: ~$1,500/month
+├─ Profit: ~$5,260/month
+└─ VERY DOABLE ✅
+```
+
+-----
+
+# 📜 PRIVACY POLICY
+
+```
+═══════════════════════════════════════════════════════════════════════════
+KBOT PRIVACY POLICY
+Last Updated: [Date]
+═══════════════════════════════════════════════════════════════════════════
+
+1. INTRODUCTION
+───────────────
+Kbot ("we," "our," or "us") is a product of Zotiak. This Privacy Policy 
+explains how we collect, use, disclose, and safeguard your information 
+when you use our AI customer service platform.
+
+2. INFORMATION WE COLLECT
+─────────────────────────
+
+For Business Customers (You):
+├─ Account information (email, password, business name)
+├─ Payment information (processed by Stripe - we don't store cards)
+├─ Website content (scraped for bot training)
+├─ Usage data (conversations, analytics)
+
+For End Users (Your Customers):
+├─ Chat messages (content of conversations)
+├─ Email address (only if voluntarily provided during chat)
+├─ Timestamp of interactions
+├─ We do NOT collect: IP addresses (beyond session), device info, cookies
+
+3. HOW WE USE INFORMATION
+─────────────────────────
+
+├─ Provide the Kbot service
+├─ Train AI on your website content
+├─ Generate responses to customer queries
+├─ Create escalation tickets (Zendesk integration)
+├─ Send notifications and reports
+├─ Improve our service
+├─ Process payments
+
+4. DATA SHARING
+───────────────
+
+We share data with:
+├─ Anthropic (AI processing - messages sent for response generation)
+├─ Stripe (payment processing)
+├─ Zendesk (ticket creation - only if you enable integration)
+├─ Resend (transactional emails)
+
+We do NOT:
+├─ Sell your data
+├─ Share data with advertisers
+├─ Use data for purposes other than providing the service
+
+5. DATA RETENTION
+─────────────────
+
+├─ Conversations: Retained per your settings (30-365 days, default 90)
+├─ Account data: Retained while account is active + 30 days after deletion
+├─ Payment records: Retained as required by law (typically 7 years)
+├─ Website scrapes: Refreshed weekly, old versions deleted
+
+6. YOUR RIGHTS (GDPR/CCPA)
+──────────────────────────
+
+You have the right to:
+├─ Access your data (export feature in dashboard)
+├─ Delete your data (delete feature in dashboard)
+├─ Correct your data (edit in dashboard)
+├─ Port your data (JSON/CSV export)
+├─ Object to processing (contact us)
+├─ Withdraw consent (cancel account)
+
+To exercise these rights:
+├─ Use dashboard self-service features, OR
+├─ Email: privacy@zotiak.ai
+
+7. END USER RIGHTS
+──────────────────
+
+Your customers (end users) can request:
+├─ Access to their conversation data
+├─ Deletion of their conversation data
+
+You can process these requests via your dashboard:
+├─ Search by email
+├─ Export their data
+├─ Delete their data
+
+8. DATA SECURITY
+────────────────
+
+We implement:
+├─ HTTPS/TLS encryption in transit
+├─ Encryption at rest (database)
+├─ Access controls (business isolation)
+├─ Regular security audits
+├─ No third-party tracking
+
+9. INTERNATIONAL TRANSFERS
+──────────────────────────
+
+Data may be processed in:
+├─ United States (Anthropic, Stripe)
+├─ Internet Computer network (distributed globally)
+
+We ensure appropriate safeguards through:
+├─ Standard contractual clauses
+├─ Privacy Shield frameworks (where applicable)
+
+10. CHILDREN'S PRIVACY
+──────────────────────
+
+Kbot is not intended for children under 13. We do not knowingly collect 
+data from children. If you believe a child has provided data, contact us.
+
+11. CHANGES TO POLICY
+─────────────────────
+
+We may update this policy. We will notify you via:
+├─ Email to your registered address
+├─ Notice in the dashboard
+
+12. CONTACT US
+──────────────
+
+Privacy questions: privacy@zotiak.ai
+General support: support@zotiak.ai
+Address: [Your Address]
+
+13. DATA PROCESSING AGREEMENT
+─────────────────────────────
+
+Business customers can request a DPA for GDPR compliance.
+Contact: legal@zotiak.ai
+```
+
+-----
+
+# 📜 TERMS OF SERVICE
+
+```
+═══════════════════════════════════════════════════════════════════════════
+KBOT TERMS OF SERVICE
+Last Updated: [Date]
+═══════════════════════════════════════════════════════════════════════════
+
+1. ACCEPTANCE OF TERMS
+──────────────────────
+By using Kbot, you agree to these Terms. If you don't agree, don't use it.
+
+2. SERVICE DESCRIPTION
+──────────────────────
+Kbot provides AI-powered customer service chatbots for businesses. We:
+├─ Scrape your website to train the AI
+├─ Provide a chat widget for your website
+├─ Process customer conversations using AI
+├─ Integrate with third-party services (Zendesk, etc.)
+
+3. ACCOUNT RESPONSIBILITIES
+───────────────────────────
+You are responsible for:
+├─ Maintaining account security
+├─ All activity under your account
+├─ Ensuring you have rights to website content we scrape
+├─ Compliance with laws in your jurisdiction
+
+4. ACCEPTABLE USE
+─────────────────
+You agree NOT to use Kbot for:
+├─ Illegal activities
+├─ Harassment or abuse
+├─ Spam or unsolicited messages
+├─ Misleading customers about AI vs human
+├─ Processing prohibited data (health, financial without compliance)
+├─ Attempting to reverse engineer our systems
+
+5. PAYMENT TERMS
+────────────────
+├─ Billing is monthly or annual
+├─ Payments processed by Stripe
+├─ 14-day free trial (no card required)
+├─ Cancel anytime (no refunds for partial months)
+├─ Failed payments: 3 attempts, then suspension
+├─ Prices may change with 30 days notice
+
+6. SERVICE AVAILABILITY
+───────────────────────
+├─ We target 99.9% uptime
+├─ Scheduled maintenance with advance notice
+├─ No guarantee of uninterrupted service
+├─ Third-party service outages may affect functionality
+
+7. AI LIMITATIONS
+─────────────────
+├─ AI may occasionally provide incorrect information
+├─ AI is not a substitute for professional advice (legal, medical, etc.)
+├─ We continuously improve but cannot guarantee perfection
+├─ You should review and configure escalation policies
+
+8. INTELLECTUAL PROPERTY
+────────────────────────
+├─ You retain ownership of your website content
+├─ You grant us license to process your content for the service
+├─ We retain ownership of Kbot technology and improvements
+├─ Feedback you provide may be used to improve the service
+
+9. DATA OWNERSHIP
+─────────────────
+├─ You own your customer conversation data
+├─ You can export or delete data at any time
+├─ Upon account deletion, data is removed within 30 days
+
+10. LIMITATION OF LIABILITY
+───────────────────────────
+TO THE MAXIMUM EXTENT PERMITTED BY LAW:
+├─ We are not liable for indirect, incidental, or consequential damages
+├─ Our total liability is limited to fees paid in the past 12 months
+├─ We are not responsible for third-party service failures
+
+11. INDEMNIFICATION
+───────────────────
+You agree to indemnify Zotiak against claims arising from:
+├─ Your use of the service
+├─ Your violation of these terms
+├─ Your violation of third-party rights
+
+12. TERMINATION
+───────────────
+├─ You may cancel at any time
+├─ We may suspend for violations with notice
+├─ We may terminate for serious violations immediately
+├─ Upon termination, access ends and data is deleted per policy
+
+13. MODIFICATIONS
+─────────────────
+├─ We may modify these terms
+├─ Notice provided via email and dashboard
+├─ Continued use = acceptance of new terms
+
+14. GOVERNING LAW
+─────────────────
+These terms are governed by the laws of [Your State/Country].
+Disputes resolved in [Your Jurisdiction].
+
+15. CONTACT
+───────────
+Legal: legal@zotiak.ai
+Support: support@zotiak.ai
+```
+
+-----
+
+# 🔒 COOKIE POLICY
+
+```
+═══════════════════════════════════════════════════════════════════════════
+KBOT COOKIE POLICY
+═══════════════════════════════════════════════════════════════════════════
+
+WHAT COOKIES WE USE:
+
+Essential Cookies (Required):
+├─ Session authentication (keeps you logged in)
+├─ Security tokens (CSRF protection)
+├─ These cannot be disabled
+
+We do NOT use:
+├─ Tracking cookies
+├─ Advertising cookies
+├─ Third-party analytics cookies
+├─ Social media cookies
+
+WIDGET COOKIES:
+├─ The Kbot widget uses NO cookies on your customers' browsers
+├─ Session state is maintained server-side
+├─ No tracking of your end users
+
+This is a privacy-first approach. We don't need cookies to provide 
+our service, so we don't use them unnecessarily.
+```
+
+-----
+
+# 📋 STRIPE PRODUCTS TO CREATE
+
+```
+═══════════════════════════════════════════════════════════════════════════
+STRIPE DASHBOARD SETUP
+═══════════════════════════════════════════════════════════════════════════
+
+Go to: https://dashboard.stripe.com/products
+
+PRODUCT 1: KBOT STARTER
+───────────────────────
+Name: Kbot Starter
+Description: AI customer service bot with live search. 500 conversations/month.
+Price: $29.00 USD
+Billing period: Monthly
+Trial period: 14 days
+
+PRODUCT 2: KBOT PRO
+───────────────────
+Name: Kbot Pro
+Description: Everything in Starter + Zendesk, custom policies, 2000 conversations/month.
+Price: $79.00 USD
+Billing period: Monthly
+Trial period: 14 days
+
+PRODUCT 3: KBOT BUSINESS
+────────────────────────
+Name: Kbot Business
+Description: Everything in Pro + unlimited conversations, API access, white-label.
+Price: $149.00 USD
+Billing period: Monthly
+Trial period: 14 days
+
+ANNUAL DISCOUNT OPTION (Optional):
+──────────────────────────────────
+You can also create annual versions with discount:
+├─ Kbot Starter Annual: $290/year ($24.17/mo - save 17%)
+├─ Kbot Pro Annual: $790/year ($65.83/mo - save 17%)
+├─ Kbot Business Annual: $1,490/year ($124.17/mo - save 17%)
+
+WEBHOOK SETUP:
+──────────────
+Developers → Webhooks → Add endpoint
+URL: https://api.kbot.zotiak.ai/stripe/webhook
+Events to listen:
+├─ customer.subscription.created
+├─ customer.subscription.updated
+├─ customer.subscription.deleted
+├─ invoice.paid
+├─ invoice.payment_failed
+```
+
+-----
+
+# 📋 UPDATED BRENT CHECKLIST
+
+```
+═══════════════════════════════════════════════════════════════════════════
+BRENT'S UPDATED SETUP CHECKLIST FOR KBOT
+═══════════════════════════════════════════════════════════════════════════
+
+ACCOUNTS YOU HAVE:
+✅ Digital Ocean (Flask running)
+✅ Anthropic (Claude API)
+✅ ICP / Plug Wallet
+✅ Cloudflare (DNS)
+✅ Stripe (has $30 product - need to update)
+
+ACCOUNTS TO CREATE/UPDATE:
+──────────────────────────
+
+□ 1. STRIPE - UPDATE PRODUCTS
+      ─────────────────────────
+      □ Rename existing product to "Kbot Starter"
+      □ Update price to $29/month
+      □ Add 14-day trial
+      □ Create "Kbot Pro" at $79/month
+      □ Create "Kbot Business" at $149/month
+      □ Set up webhook endpoint
+      □ Get/confirm API keys
+
+□ 2. RESEND (Email)
+      ─────────────────────────
+      URL: https://resend.com/
+      □ Create account
+      □ Verify domain (kbot.zotiak.ai)
+      □ Get API key
+      Cost: Free tier (3,000 emails/month)
+
+□ 3. ZENDESK (For YOUR Testing)
+      ─────────────────────────
+      URL: https://www.zendesk.com/register/
+      □ Create free trial
+      □ Note subdomain
+      □ Get API token
+      (You already have the API info - just need account)
+
+□ 4. POSTGRESQL
+      ─────────────────────────
+      On existing DO droplet:
+      □ Install PostgreSQL
+      □ Create kbot_production database
+      □ Create user with password
+      □ Run schema creation script
+      
+      OR Managed ($15/month):
+      □ DO Dashboard → Databases → Create PostgreSQL
+
+□ 5. DNS RECORDS (Cloudflare)
+      ─────────────────────────
+      Add these records:
+      
+      | TYPE  | NAME         | CONTENT              |
+      |-------|--------------|----------------------|
+      | A     | kbot         | [DO Droplet IP]      |
+      | A     | api.kbot     | [DO Droplet IP]      |
+      | CNAME | widget.kbot  | [ICP Canister URL]   |
+      | CNAME | admin.kbot   | [ICP Canister URL]   |
+
+
+DON'T NEED (Changed from original):
+───────────────────────────────────
+❌ Brave Search API - Use ICP HTTP outcalls instead (like TIA)
+
+
+LEGAL DOCUMENTS TO PUBLISH:
+───────────────────────────
+□ Privacy Policy → kbot.zotiak.ai/privacy
+□ Terms of Service → kbot.zotiak.ai/terms
+□ Cookie Policy → kbot.zotiak.ai/cookies
+
+(Templates in this document - customize and publish)
+
+
+API KEYS TO COLLECT FOR .ENV:
+─────────────────────────────
+
+ANTHROPIC_API_KEY=sk-ant-xxxxx (you have this)
+STRIPE_PUBLISHABLE_KEY=pk_live_xxxxx
+STRIPE_SECRET_KEY=sk_live_xxxxx  
+STRIPE_WEBHOOK_SECRET=whsec_xxxxx
+RESEND_API_KEY=re_xxxxx
+DATABASE_URL=postgresql://user:pass@host:5432/kbot_production
+ADMIN_PRINCIPAL=kz4w3-ixwh3-75zda-lllcc-wr7il-chrnc-f47xk-3t7ak-pw5f4-xhuya-vae
+
+
+FIRST CUSTOMER: ZOTIAK/KBOT ITSELF
+──────────────────────────────────
+□ Deploy Kbot on zotiak.ai (or kbot.zotiak.ai)
+□ Connect to your Zendesk test
+□ Test all flows
+□ Screenshot for marketing
+□ Write case study: "How we use our own product"
+```
+
+-----
+
+# 📦 COMPLETE DOCUMENT LIST FOR CLAUDE CODE
+
+```
+═══════════════════════════════════════════════════════════════════════════
+EVERYTHING CLAUDE CODE OPUS NEEDS FOR KBOT
+═══════════════════════════════════════════════════════════════════════════
+
+1. ZOTIAK-SUPPORT-BOT-ARCHITECTURE.md
+   └─ Technical blueprint (update URLs to kbot.zotiak.ai)
+
+2. ZOTIAK-SUPPORT-UI-FLOWS.md
+   └─ All UI mockups (update branding to Kbot)
+
+3. ZOTIAK-SUPPORT-FINAL-ADDITIONS.md
+   └─ Settings, data export, legal framework
+
+4. KBOT-PRODUCT-DOCUMENTATION.md (THIS DOCUMENT)
+   └─ Branding, pricing, privacy policy, terms of service
+
+5. customer-service-os-v1.md
+   └─ Context OS behavioral framework
+
+BRANDING TO USE:
+├─ Product: Kbot
+├─ Company: Zotiak
+├─ URL: kbot.zotiak.ai
+├─ Colors: [Your choice - suggest tech blue #0066FF or green #00C853]
+└─ Tagline: "AI Customer Service That Actually Works"
+
+═══════════════════════════════════════════════════════════════════════════
+READY TO BUILD KBOT! 🚀
+═══════════════════════════════════════════════════════════════════════════
+```
+
+-----
+
+**Document:** KBOT-PRODUCT-DOCUMENTATION
+**Version:** 1.0
+**Created:** November 28, 2025
+
+**Product: Kbot by Zotiak**
+**The K is for Kicks Ass** 😎
+
+# KBOT ARCHITECTURE V2.0
+
+## ICP-First Multi-Tenant Customer Service Platform
+
+## Learning from TIA’s Architecture
+
+## November 28, 2025
+
+-----
+
+# 🎯 KEY INSIGHT: PRINCIPAL-BASED ISOLATION
+
+```
+THE BIG MISS IN V1:
+═══════════════════════════════════════════════════════════════════════════
+
+❌ WRONG: "Each business needs their own NNS/wallet"
+❌ WRONG: "Use PostgreSQL for data isolation"
+❌ WRONG: "Flask for most backend logic"
+
+✅ RIGHT: Principal = Business Identity (automatic isolation!)
+✅ RIGHT: StableBTreeMap<Principal, BusinessData> (built into ICP!)
+✅ RIGHT: ICP HTTP Outcalls for search/LLM (no Flask needed!)
+
+TIA TEACHES US:
+├─ Principal is the KEY to all data
+├─ Automatic isolation (User A can't see User B's data)
+├─ No database row-level security needed
+├─ No NNS per customer
+├─ Cryptographically enforced
+└─ IC verifies every request
+
+FOR KBOT:
+├─ Each BUSINESS gets a Principal (via Internet Identity)
+├─ Business data stored: Principal → BusinessData
+├─ End users chat via business's widget
+├─ Business can ONLY see their own conversations
+└─ AUTOMATIC ISOLATION! ✅
+```
+
+-----
+
+# 🏗️ UPDATED ARCHITECTURE
+
+## The New Stack
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           KBOT ARCHITECTURE V2.0                             │
+│                    ICP-First Multi-Tenant Platform                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+EVERYTHING ON ICP (90%+):
+═══════════════════════════════════════════════════════════════════════════
+
+┌────────────────────┐     ┌────────────────────┐     ┌────────────────────┐
+│   FRONTEND         │     │  BUSINESS PORTAL   │     │  CHAT WIDGET       │
+│   CANISTER         │     │  CANISTER          │     │  CANISTER          │
+│                    │     │                    │     │                    │
+│ • React app        │     │ • Login (II)       │     │ • Embeddable       │
+│ • Marketing site   │     │ • Dashboard        │     │ • Branded per biz  │
+│ • Documentation    │     │ • Settings         │     │ • Mobile friendly  │
+│ • Static assets    │     │ • Analytics        │     │ • Auto-loads       │
+│                    │     │ • Embed code gen   │     │   business config  │
+│ kbot.zotiak.ai     │     │ app.kbot.zotiak.ai │     │ widget.kbot.zotiak │
+└────────────────────┘     └─────────┬──────────┘     └─────────┬──────────┘
+                                     │                           │
+                                     │ Internet                  │
+                                     │ Identity                  │
+                                     │ (Principal)               │
+                                     │                           │
+                           ┌─────────▼───────────────────────────▼──────────┐
+                           │              ORCHESTRATOR CANISTER              │
+                           │                                                 │
+                           │  • Routes to correct KIP canister              │
+                           │  • Tracks which Principal → which canister     │
+                           │  • Creates new canisters when full             │
+                           │  • Load balancing                              │
+                           │                                                 │
+                           │  StableBTreeMap<Principal, CanisterID>         │
+                           └─────────────────────┬───────────────────────────┘
+                                                 │
+            ┌────────────────────────────────────┼────────────────────────────┐
+            │                                    │                            │
+            ▼                                    ▼                            ▼
+┌───────────────────────┐    ┌───────────────────────┐    ┌───────────────────────┐
+│   KIP-KBOT-1          │    │   KIP-KBOT-2          │    │   KIP-KBOT-N          │
+│   (0-5k businesses)   │    │   (5k-10k businesses) │    │   (horizontal scale)  │
+│                       │    │                       │    │                       │
+│ StableBTreeMap<       │    │ StableBTreeMap<       │    │ StableBTreeMap<       │
+│   Principal,          │    │   Principal,          │    │   Principal,          │
+│   BusinessData        │    │   BusinessData        │    │   BusinessData        │
+│ >                     │    │ >                     │    │ >                     │
+│                       │    │                       │    │                       │
+│ Each business has:    │    │ Each business has:    │    │ Each business has:    │
+│ • Profile             │    │ • Profile             │    │ • Profile             │
+│ • Settings            │    │ • Settings            │    │ • Settings            │
+│ • Scraped content     │    │ • Scraped content     │    │ • Scraped content     │
+│ • Conversations       │    │ • Conversations       │    │ • Conversations       │
+│ • Escalation policies │    │ • Escalation policies │    │ • Escalation policies │
+│ • Analytics           │    │ • Analytics           │    │ • Analytics           │
+│ • Zendesk config      │    │ • Zendesk config      │    │ • Zendesk config      │
+└───────────┬───────────┘    └───────────┬───────────┘    └───────────┬───────────┘
+            │                            │                            │
+            └────────────────────────────┼────────────────────────────┘
+                                         │
+                           ┌─────────────▼─────────────┐
+                           │   INTELLIGENCE CANISTER   │
+                           │                           │
+                           │ • Context OS (WASM)       │
+                           │ • Escalation logic        │
+                           │ • Gospel matching         │
+                           │ • Sentiment analysis      │
+                           │                           │
+                           │ HTTP OUTCALLS:            │
+                           │ • Live search (Google)    │
+                           │ • Anthropic API           │
+                           │ • Zendesk API             │
+                           │ • Website scraping        │
+                           └─────────────┬─────────────┘
+                                         │
+                                         ▼
+                           ┌─────────────────────────────┐
+                           │   EXTERNAL SERVICES         │
+                           │   (via ICP HTTP Outcalls)   │
+                           │                             │
+                           │ • Anthropic Claude API      │
+                           │ • Google Search (no Brave!) │
+                           │ • Zendesk API               │
+                           │ • Stripe API                │
+                           │ • SendGrid/Resend           │
+                           │ • Any website (scraping)    │
+                           └─────────────────────────────┘
+
+
+GEMINI API (Image/Video Processing):
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│   GEMINI API (Via ICP HTTP Outcalls)                                        │
+│                                                                              │
+│   USE FOR:                                                                  │
+│   • Website screenshot analysis (understand page layout)                    │
+│   • Product image understanding (for e-commerce bots)                       │
+│   • Logo/branding extraction from websites                                  │
+│   • Video content analysis (if customer uploads video)                      │
+│   • Complex document understanding (PDFs with images)                       │
+│   • Multi-modal context for better responses                                │
+│                                                                              │
+│   WHY GEMINI:                                                               │
+│   ✅ Best-in-class vision model                                             │
+│   ✅ Handles video (Claude doesn't natively)                                │
+│   ✅ Generous free tier (15 RPM, 1M tokens/day)                             │
+│   ✅ Cheap paid tier ($0.075/1M input tokens)                               │
+│   ✅ Direct HTTP API (works with ICP outcalls!)                             │
+│                                                                              │
+│   Cost: ~$5-20/month for typical usage                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+FLASK (5% - Only Browser Automation):
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│   FLASK SERVER (Minimal - Digital Ocean)                                    │
+│                                                                              │
+│   ONLY FOR:                                                                 │
+│   • Playwright browser automation (JS-heavy sites)                          │
+│   • Screenshot capture (send to Gemini for analysis)                        │
+│                                                                              │
+│   NOT FOR:                                                                  │
+│   ❌ Image/video analysis (Gemini does this!)                               │
+│   ❌ PDF processing (Gemini does this!)                                     │
+│   ❌ User authentication                                                    │
+│   ❌ Data storage                                                           │
+│   ❌ Business logic                                                         │
+│   ❌ API routing                                                            │
+│   ❌ LLM calls                                                              │
+│   ❌ Search                                                                 │
+│   ❌ Zendesk integration                                                    │
+│                                                                              │
+│   Cost: $20/month (basically just for Playwright)                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+ADMIN PORTAL (Zotiak Only):
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│   ADMIN CANISTER                                                            │
+│                                                                              │
+│   • Login: ICP + Plug Wallet (your Principal only)                         │
+│   • See ALL businesses (admin bypass)                                       │
+│   • Revenue dashboard                                                       │
+│   • System health                                                           │
+│   • Deploy new KIP canisters                                               │
+│   • Update Context OS                                                       │
+│                                                                              │
+│   Principal check: Must match Brent's wallet                               │
+│   kz4w3-ixwh3-75zda-lllcc-wr7il-chrnc-f47xk-3t7ak-pw5f4-xhuya-vae         │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+-----
+
+# 🔐 BUSINESS DATA ISOLATION (The TIA Way)
+
+## How It Works
+
+```
+INTERNET IDENTITY FLOW:
+═══════════════════════════════════════════════════════════════════════════
+
+1. BUSINESS SIGNS UP
+   └─ Visits app.kbot.zotiak.ai
+   └─ Clicks "Create Account"
+   └─ Redirects to identity.ic0.app
+   └─ Business owner authenticates (Face ID, YubiKey, etc.)
+   └─ Internet Identity generates:
+      ├─ Private key (stays on device, NEVER leaves!)
+      ├─ Public key (sent to IC)
+      └─ Principal: "abc123-def456-ghi789-jkl012..."
+   └─ Returns to Kbot with Principal
+
+2. BUSINESS DATA STORED
+   └─ KIP canister receives signup request
+   └─ ic_cdk::caller() = "abc123-def456..."
+   └─ Creates entry in StableBTreeMap:
+      
+      "abc123-def456..." → {
+        business_name: "Acme Corp",
+        email: "support@acme.com",
+        website: "https://acme.com",
+        tier: "starter",
+        scraped_content: [...],
+        conversations: [...],
+        escalation_policies: [...],
+        zendesk_config: {...},
+        settings: {...}
+      }
+
+3. BUSINESS ACCESSES DASHBOARD
+   └─ Every request signed with business's private key
+   └─ IC verifies signature
+   └─ Canister reads: ic_cdk::caller()
+   └─ Returns ONLY that business's data
+
+4. OTHER BUSINESS TRIES TO ACCESS
+   └─ Different Principal = Different data
+   └─ "xyz789-mno456..." → {their own data}
+   └─ CANNOT access "abc123-def456..." data
+   └─ AUTOMATIC! CRYPTOGRAPHIC! ✅
+
+
+WHY THIS IS BETTER:
+═══════════════════════════════════════════════════════════════════════════
+
+❌ OLD (PostgreSQL Row-Level Security):
+├─ Complex SQL policies
+├─ Bugs can leak data
+├─ Need to manage JWT tokens
+├─ Business_key in every query
+├─ Trust the database
+└─ Session management needed
+
+✅ NEW (Principal-Based):
+├─ Built into ICP
+├─ Mathematically impossible to leak
+├─ No tokens to manage
+├─ Principal = the key
+├─ Trust math, not code
+└─ No sessions needed
+```
+
+-----
+
+# 📊 DATA STRUCTURE
+
+## KIP-Kbot Canister Schema
+
+```rust
+// KIP-Kbot Canister Data Structures
+use ic_stable_structures::{StableBTreeMap, DefaultMemoryImpl};
+use candid::{Principal, CandidType, Deserialize};
+
+// ============================================
+// MAIN DATA MAP: Principal → BusinessData
+// ============================================
+
+type Memory = VirtualMemory<DefaultMemoryImpl>;
+
+thread_local! {
+    static BUSINESS_DATA: RefCell<StableBTreeMap<Principal, BusinessData, Memory>> = 
+        RefCell::new(StableBTreeMap::new());
+}
+
+// ============================================
+// BUSINESS DATA STRUCTURE
+// ============================================
+
+#[derive(CandidType, Deserialize, Clone)]
+struct BusinessData {
+    // Profile
+    business_name: String,
+    email: String,
+    website_url: String,
+    created_at: u64,
+    
+    // Subscription
+    tier: SubscriptionTier,
+    stripe_customer_id: Option<String>,
+    subscription_status: SubscriptionStatus,
+    messages_used_this_month: u32,
+    billing_cycle_start: u64,
+    
+    // Widget Settings
+    widget_settings: WidgetSettings,
+    
+    // Scraped Content
+    scraped_pages: Vec<ScrapedPage>,
+    last_scrape: u64,
+    
+    // Conversations (end user chats)
+    conversations: Vec<Conversation>,
+    
+    // Escalation Policies
+    escalation_policies: Vec<EscalationPolicy>,
+    
+    // Integrations
+    zendesk_config: Option<ZendeskConfig>,
+    
+    // Analytics (cached)
+    analytics: AnalyticsCache,
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+enum SubscriptionTier {
+    Starter,    // $29/mo
+    Pro,        // $79/mo
+    Business,   // $149/mo
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+enum SubscriptionStatus {
+    Trial { days_remaining: u8 },
+    Active,
+    PastDue,
+    Cancelled,
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+struct WidgetSettings {
+    greeting: String,
+    bot_name: String,
+    brand_color: String,
+    logo_url: Option<String>,
+    position: WidgetPosition,
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+struct ScrapedPage {
+    url: String,
+    title: String,
+    content: String,        // Text content
+    content_type: String,   // "about", "faq", "product", "policy"
+    scraped_at: u64,
+    word_count: u32,
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+struct Conversation {
+    conversation_id: String,
+    started_at: u64,
+    ended_at: Option<u64>,
+    messages: Vec<ChatMessage>,
+    escalated: bool,
+    escalation_reason: Option<String>,
+    zendesk_ticket_id: Option<String>,
+    sentiment_score: f32,       // -1.0 to 1.0
+    end_user_email: Option<String>,
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+struct ChatMessage {
+    timestamp: u64,
+    role: MessageRole,
+    content: String,
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+enum MessageRole {
+    User,
+    Assistant,
+    System,
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+struct EscalationPolicy {
+    policy_id: String,
+    policy_type: EscalationPolicyType,
+    is_active: bool,
+    zendesk_group_id: Option<String>,
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+enum EscalationPolicyType {
+    Cancellation,
+    RefundOverAmount { threshold: u32 },
+    KeywordMatch { keywords: Vec<String> },
+    TopicMatch { topics: Vec<String> },
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+struct ZendeskConfig {
+    subdomain: String,
+    api_token_encrypted: Vec<u8>,   // Encrypted!
+    email: String,
+    default_group_id: Option<String>,
+    is_connected: bool,
+    last_test: Option<u64>,
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+struct AnalyticsCache {
+    total_conversations: u32,
+    resolved_count: u32,
+    escalated_count: u32,
+    avg_sentiment: f32,
+    top_questions: Vec<String>,
+    last_updated: u64,
+}
+```
+
+-----
+
+# 🌐 ICP HTTP OUTCALLS (No Brave API!)
+
+## Live Search via ICP
+
+```rust
+// Intelligence Canister - HTTP Outcalls
+
+use ic_cdk::api::management_canister::http_request::{
+    http_request, CanisterHttpRequestArgument, HttpMethod, HttpResponse
+};
+
+// ============================================
+// LIVE SEARCH (No Brave API needed!)
+// ============================================
+
+#[update]
+async fn live_search(query: String, business_name: String) -> Result<Vec<SearchResult>, String> {
+    // Build search query
+    let search_query = format!("{} {}", business_name, query);
+    let encoded_query = urlencoding::encode(&search_query);
+    
+    // Option 1: DuckDuckGo (no API key needed!)
+    let url = format!(
+        "https://api.duckduckgo.com/?q={}&format=json&no_html=1",
+        encoded_query
+    );
+    
+    // Option 2: Google Custom Search (free tier: 100/day)
+    // let url = format!(
+    //     "https://www.googleapis.com/customsearch/v1?key={}&cx={}&q={}",
+    //     GOOGLE_API_KEY, GOOGLE_CX, encoded_query
+    // );
+    
+    // Make HTTP outcall
+    let request = CanisterHttpRequestArgument {
+        url: url.clone(),
+        method: HttpMethod::GET,
+        body: None,
+        max_response_bytes: Some(50_000),
+        transform: Some(TransformContext::from_name("transform_search", vec![])),
+        headers: vec![],
+    };
+    
+    let cycles = 100_000_000; // ~0.0001 USD
+    
+    match http_request(request, cycles).await {
+        Ok((response,)) => {
+            let body = String::from_utf8(response.body)
+                .map_err(|e| format!("UTF-8 error: {}", e))?;
+            
+            // Parse results
+            let results = parse_search_results(&body)?;
+            Ok(results)
+        }
+        Err((code, msg)) => Err(format!("HTTP error: {} - {}", code, msg))
+    }
+}
+
+// ============================================
+// GEMINI API - Image/Video Analysis
+// ============================================
+
+#[update]
+async fn analyze_image_with_gemini(
+    image_url: String,
+    analysis_prompt: String,
+) -> Result<String, String> {
+    let url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
+    
+    // Gemini accepts image URLs directly or base64
+    let body = serde_json::json!({
+        "contents": [{
+            "parts": [
+                {
+                    "text": analysis_prompt
+                },
+                {
+                    "inline_data": {
+                        "mime_type": "image/jpeg",
+                        "data": fetch_image_as_base64(&image_url).await?
+                    }
+                }
+            ]
+        }],
+        "generationConfig": {
+            "temperature": 0.4,
+            "maxOutputTokens": 2048
+        }
+    });
+    
+    let request = CanisterHttpRequestArgument {
+        url: format!("{}?key={}", url, GEMINI_API_KEY),
+        method: HttpMethod::POST,
+        body: Some(body.to_string().into_bytes()),
+        max_response_bytes: Some(50_000),
+        transform: Some(TransformContext::from_name("transform_gemini", vec![])),
+        headers: vec![
+            HttpHeader {
+                name: "Content-Type".to_string(),
+                value: "application/json".to_string(),
+            },
+        ],
+    };
+    
+    let cycles = 300_000_000; // ~$0.0003 per call
+    
+    match http_request(request, cycles).await {
+        Ok((response,)) => {
+            let body = String::from_utf8(response.body)?;
+            let parsed: serde_json::Value = serde_json::from_str(&body)?;
+            
+            let text = parsed["candidates"][0]["content"]["parts"][0]["text"]
+                .as_str()
+                .ok_or("No response text")?
+                .to_string();
+            
+            Ok(text)
+        }
+        Err((code, msg)) => Err(format!("Gemini error: {} - {}", code, msg))
+    }
+}
+
+// ============================================
+// WEBSITE VISUAL ANALYSIS (Screenshot → Gemini)
+// ============================================
+
+#[update]
+async fn analyze_website_visually(website_url: String) -> Result<WebsiteAnalysis, String> {
+    // Step 1: Call Flask to take screenshot (Playwright)
+    let screenshot_url = call_flask_screenshot(&website_url).await?;
+    
+    // Step 2: Send screenshot to Gemini for analysis
+    let analysis_prompt = r#"
+        Analyze this website screenshot and extract:
+        1. Business name and type
+        2. Main products/services offered
+        3. Brand colors (hex codes if visible)
+        4. Key navigation items
+        5. Contact information visible
+        6. Overall tone (professional, casual, luxury, etc.)
+        
+        Return as structured JSON.
+    "#;
+    
+    let gemini_response = analyze_image_with_gemini(
+        screenshot_url,
+        analysis_prompt.to_string()
+    ).await?;
+    
+    // Parse Gemini's response
+    let analysis: WebsiteAnalysis = serde_json::from_str(&gemini_response)?;
+    
+    Ok(analysis)
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+struct WebsiteAnalysis {
+    business_name: String,
+    business_type: String,
+    products_services: Vec<String>,
+    brand_colors: Vec<String>,
+    navigation_items: Vec<String>,
+    contact_info: Option<String>,
+    tone: String,
+}
+
+// ============================================
+// ANTHROPIC LLM CALL
+// ============================================
+
+#[update]
+async fn call_anthropic(
+    system_prompt: String,
+    user_message: String,
+    context: String,
+) -> Result<String, String> {
+    let url = "https://api.anthropic.com/v1/messages";
+    
+    let body = serde_json::json!({
+        "model": "claude-sonnet-4-20250514",
+        "max_tokens": 1024,
+        "system": system_prompt,
+        "messages": [
+            {
+                "role": "user",
+                "content": format!("{}\n\nContext:\n{}", user_message, context)
+            }
+        ]
+    });
+    
+    let request = CanisterHttpRequestArgument {
+        url: url.to_string(),
+        method: HttpMethod::POST,
+        body: Some(body.to_string().into_bytes()),
+        max_response_bytes: Some(100_000),
+        transform: Some(TransformContext::from_name("transform_llm", vec![])),
+        headers: vec![
+            HttpHeader {
+                name: "Content-Type".to_string(),
+                value: "application/json".to_string(),
+            },
+            HttpHeader {
+                name: "x-api-key".to_string(),
+                value: ANTHROPIC_API_KEY.to_string(),
+            },
+            HttpHeader {
+                name: "anthropic-version".to_string(),
+                value: "2023-06-01".to_string(),
+            },
+        ],
+    };
+    
+    let cycles = 500_000_000; // ~0.0005 USD per call
+    
+    match http_request(request, cycles).await {
+        Ok((response,)) => {
+            let body = String::from_utf8(response.body)
+                .map_err(|e| format!("UTF-8 error: {}", e))?;
+            
+            // Parse Claude response
+            let parsed: serde_json::Value = serde_json::from_str(&body)
+                .map_err(|e| format!("JSON error: {}", e))?;
+            
+            let response_text = parsed["content"][0]["text"]
+                .as_str()
+                .ok_or("No response text")?
+                .to_string();
+            
+            Ok(response_text)
+        }
+        Err((code, msg)) => Err(format!("HTTP error: {} - {}", code, msg))
+    }
+}
+
+// ============================================
+// ZENDESK TICKET CREATION
+// ============================================
+
+#[update]
+async fn create_zendesk_ticket(
+    business_principal: Principal,
+    conversation: Conversation,
+    escalation_reason: String,
+) -> Result<String, String> {
+    // Load business's Zendesk config
+    let business = BUSINESS_DATA.with(|data| {
+        data.borrow().get(&business_principal)
+    }).ok_or("Business not found")?;
+    
+    let zendesk = business.zendesk_config
+        .ok_or("Zendesk not configured")?;
+    
+    let url = format!(
+        "https://{}.zendesk.com/api/v2/tickets.json",
+        zendesk.subdomain
+    );
+    
+    // Build ticket
+    let ticket_body = serde_json::json!({
+        "ticket": {
+            "subject": format!("Chat Escalation: {}", escalation_reason),
+            "description": format_conversation(&conversation),
+            "priority": determine_priority(&conversation),
+            "tags": ["kbot-escalation", &escalation_reason],
+            "requester": {
+                "email": conversation.end_user_email.unwrap_or("unknown@chat.kbot.zotiak.ai".to_string())
+            }
+        }
+    });
+    
+    // Decrypt API token
+    let api_token = decrypt_token(&zendesk.api_token_encrypted)?;
+    let auth = base64::encode(format!("{}/token:{}", zendesk.email, api_token));
+    
+    let request = CanisterHttpRequestArgument {
+        url,
+        method: HttpMethod::POST,
+        body: Some(ticket_body.to_string().into_bytes()),
+        max_response_bytes: Some(10_000),
+        transform: None,
+        headers: vec![
+            HttpHeader {
+                name: "Content-Type".to_string(),
+                value: "application/json".to_string(),
+            },
+            HttpHeader {
+                name: "Authorization".to_string(),
+                value: format!("Basic {}", auth),
+            },
+        ],
+    };
+    
+    let cycles = 200_000_000;
+    
+    match http_request(request, cycles).await {
+        Ok((response,)) => {
+            let body = String::from_utf8(response.body)?;
+            let parsed: serde_json::Value = serde_json::from_str(&body)?;
+            let ticket_id = parsed["ticket"]["id"].to_string();
+            Ok(ticket_id)
+        }
+        Err((code, msg)) => Err(format!("Zendesk error: {} - {}", code, msg))
+    }
+}
+
+// ============================================
+// WEBSITE SCRAPING (Simple pages)
+// ============================================
+
+#[update]
+async fn scrape_website(url: String) -> Result<ScrapedPage, String> {
+    let request = CanisterHttpRequestArgument {
+        url: url.clone(),
+        method: HttpMethod::GET,
+        body: None,
+        max_response_bytes: Some(500_000), // 500KB max
+        transform: Some(TransformContext::from_name("transform_html", vec![])),
+        headers: vec![
+            HttpHeader {
+                name: "User-Agent".to_string(),
+                value: "Kbot/1.0 (Website Scraper)".to_string(),
+            },
+        ],
+    };
+    
+    let cycles = 300_000_000;
+    
+    match http_request(request, cycles).await {
+        Ok((response,)) => {
+            let html = String::from_utf8(response.body)?;
+            
+            // Extract text content (strip HTML tags)
+            let content = extract_text_from_html(&html)?;
+            let title = extract_title_from_html(&html)?;
+            
+            Ok(ScrapedPage {
+                url,
+                title,
+                content,
+                content_type: "general".to_string(),
+                scraped_at: ic_cdk::api::time(),
+                word_count: content.split_whitespace().count() as u32,
+            })
+        }
+        Err((code, msg)) => Err(format!("Scrape error: {} - {}", code, msg))
+    }
+}
+```
+
+-----
+
+# 📈 SCALING (From TIA)
+
+## Orchestrator Pattern
+
+```rust
+// Orchestrator Canister - Routes businesses to correct KIP
+
+type BusinessPrincipal = Principal;
+type CanisterID = Principal;
+
+thread_local! {
+    // Business → KIP canister mapping
+    static BUSINESS_ROUTING: RefCell<StableBTreeMap<BusinessPrincipal, CanisterID, Memory>> = 
+        RefCell::new(StableBTreeMap::new());
+    
+    // Canister capacity tracking
+    static CANISTER_CAPACITY: RefCell<StableBTreeMap<CanisterID, CanisterStats, Memory>> = 
+        RefCell::new(StableBTreeMap::new());
+}
+
+#[derive(CandidType, Deserialize, Clone)]
+struct CanisterStats {
+    business_count: u64,
+    max_capacity: u64,      // 5,000 businesses per canister
+    is_active: bool,
+}
+
+// ============================================
+// ROUTING LOGIC
+// ============================================
+
+#[query]
+fn get_kip_canister(business_principal: Principal) -> Result<Principal, String> {
+    BUSINESS_ROUTING.with(|routing| {
+        // Check if business already assigned
+        if let Some(canister_id) = routing.borrow().get(&business_principal) {
+            return Ok(canister_id);
+        }
+        
+        Err("Business not registered".to_string())
+    })
+}
+
+#[update]
+fn register_business(business_principal: Principal) -> Result<Principal, String> {
+    BUSINESS_ROUTING.with(|routing| {
+        let mut routes = routing.borrow_mut();
+        
+        // Check if already registered
+        if routes.contains_key(&business_principal) {
+            return Err("Already registered".to_string());
+        }
+        
+        // Find canister with capacity
+        let assigned_canister = find_available_canister()?;
+        
+        // Save routing
+        routes.insert(business_principal, assigned_canister);
+        
+        // Increment canister count
+        increment_canister_count(assigned_canister);
+        
+        Ok(assigned_canister)
+    })
+}
+
+fn find_available_canister() -> Result<Principal, String> {
+    CANISTER_CAPACITY.with(|capacity| {
+        let canisters = capacity.borrow();
+        
+        for (canister_id, stats) in canisters.iter() {
+            if stats.is_active && stats.business_count < stats.max_capacity {
+                return Ok(canister_id);
+            }
+        }
+        
+        Err("No available canister! Deploy new KIP.".to_string())
+    })
+}
+
+// ============================================
+// SCALING TRIGGERS
+// ============================================
+
+const BUSINESSES_PER_CANISTER: u64 = 5_000;
+const SCALE_TRIGGER_PERCENT: u64 = 90;
+
+#[heartbeat]
+async fn check_capacity() {
+    CANISTER_CAPACITY.with(|capacity| {
+        for (canister_id, stats) in capacity.borrow().iter() {
+            let usage_percent = (stats.business_count * 100) / stats.max_capacity;
+            
+            if usage_percent >= SCALE_TRIGGER_PERCENT {
+                // Alert admin to deploy new canister
+                ic_cdk::println!(
+                    "⚠️ KIP {} at {}% capacity! Deploy new canister soon.",
+                    canister_id, usage_percent
+                );
+            }
+        }
+    });
+}
+
+// Admin function to register new KIP canister
+#[update]
+fn register_new_kip(canister_id: Principal) -> Result<(), String> {
+    verify_admin()?;
+    
+    CANISTER_CAPACITY.with(|capacity| {
+        capacity.borrow_mut().insert(canister_id, CanisterStats {
+            business_count: 0,
+            max_capacity: BUSINESSES_PER_CANISTER,
+            is_active: true,
+        });
+    });
+    
+    Ok(())
+}
+```
+
+-----
+
+# 💰 UPDATED COST ANALYSIS
+
+## ICP-First Costs
+
+```
+═══════════════════════════════════════════════════════════════════════════
+COST COMPARISON: V1 (Flask-Heavy) vs V2 (ICP-First)
+═══════════════════════════════════════════════════════════════════════════
+
+V1 (FLASK-HEAVY) - Per 100 customers:
+├─ Flask Server: $50/month
+├─ PostgreSQL: $30/month
+├─ Anthropic API: $500/month (most queries hit LLM)
+├─ Brave Search: $15/month
+├─ SendGrid: $10/month
+├─ Total: ~$605/month
+└─ Per customer: $6.05/month
+
+V2 (ICP-FIRST) - Per 100 customers:
+├─ ICP Canisters (cycles): ~$30/month
+├─ Flask (minimal - just Playwright): $20/month
+├─ Anthropic API: $200/month (Context OS filters 60%!)
+├─ Gemini API: ~$10/month (image/video analysis)
+├─ Search (ICP HTTP): ~$3/month (free DuckDuckGo or cheap Google)
+├─ Email (via ICP HTTP): ~$2/month
+├─ Total: ~$265/month
+└─ Per customer: $2.65/month
+
+SAVINGS: 56% REDUCTION! 🔥
+
+
+AT SCALE (1,000 customers):
+════════════════════════════
+
+V2 COSTS:
+├─ ICP Canisters: ~$100/month
+├─ Flask: $20/month
+├─ Anthropic: ~$1,500/month (heavy usage)
+├─ Gemini: ~$100/month (visual analysis)
+├─ Search: ~$20/month
+├─ Email: ~$15/month
+├─ Total: ~$1,755/month
+└─ Per customer: $1.76/month
+
+REVENUE:
+├─ 700 Starter ($29): $20,300/month
+├─ 200 Pro ($79): $15,800/month
+├─ 100 Business ($149): $14,900/month
+├─ Total: $51,000/month
+
+PROFIT: $49,345/month (96.8% margin!)
+
+
+WHY V2 IS CHEAPER:
+════════════════════════════
+
+1. NO DATABASE HOSTING
+   └─ ICP stable memory is included in cycles
+   └─ No PostgreSQL = -$30/month
+
+2. NO SEARCH API
+   └─ ICP HTTP outcalls to DuckDuckGo = FREE
+   └─ Or Google (100 free/day) = ~$5/month
+   └─ No Brave API = -$15/month
+
+3. CONTEXT OS FILTERS QUERIES
+   └─ 60% of queries handled by WASM (free)
+   └─ Only 40% hit Anthropic
+   └─ -60% LLM costs
+
+4. MINIMAL FLASK
+   └─ Only heavy scraping
+   └─ $20/month droplet is plenty
+
+5. NO AUTH SYSTEM
+   └─ Internet Identity = FREE
+   └─ No Auth0/Firebase = -$25/month
+```
+
+-----
+
+# 🚀 CANISTER LIST (Updated)
+
+```
+═══════════════════════════════════════════════════════════════════════════
+KBOT CANISTER ARCHITECTURE
+═══════════════════════════════════════════════════════════════════════════
+
+CANISTER NAME          │ PURPOSE                         │ SCALES?
+───────────────────────┼─────────────────────────────────┼──────────
+Frontend               │ Marketing site, docs            │ No
+Business Portal        │ Login, dashboard, settings      │ No
+Chat Widget            │ Embeddable widget               │ No
+Admin Portal           │ Zotiak admin only               │ No
+Orchestrator           │ Routes to correct KIP           │ No
+KIP-Kbot-1             │ Business data (0-5k)           │ YES
+KIP-Kbot-2             │ Business data (5k-10k)         │ YES
+KIP-Kbot-N             │ Business data (N×5k)           │ YES
+Intelligence           │ Context OS, HTTP outcalls       │ Maybe
+Context OS (WASM)      │ Behavioral rules                │ No
+
+
+DEPLOYMENT ORDER:
+════════════════════════════
+
+Phase 1 (MVP):
+├─ Frontend
+├─ Business Portal
+├─ Chat Widget
+├─ Orchestrator
+├─ KIP-Kbot-1
+├─ Intelligence
+└─ Admin Portal (basic)
+
+Phase 2 (Scale):
+├─ KIP-Kbot-2 (when KIP-1 hits 4.5k businesses)
+├─ Intelligence load balancing (if needed)
+└─ Advanced admin features
+
+Phase 3 (Enterprise):
+├─ KIP-Kbot-N (as needed)
+├─ Regional deployment
+└─ Custom enterprise features
+
+
+ALL UNDER SAME NNS:
+════════════════════════════
+
+Controller: kz4w3-ixwh3-75zda-lllcc-wr7il-chrnc-f47xk-3t7ak-pw5f4-xhuya-vae
+(Your Plug wallet)
+
+All canisters deployed under same identity
+Easy to manage, upgrade, monitor
+```
+
+-----
+
+# 🔄 COMPLETE CHAT FLOW
+
+```
+═══════════════════════════════════════════════════════════════════════════
+END-TO-END CHAT: User → Widget → Intelligence → Response
+═══════════════════════════════════════════════════════════════════════════
+
+1. END USER VISITS ACME.COM
+   └─ Widget script loads: <script src="widget.kbot.zotiak.ai" data-key="acme_corp">
+   └─ Widget calls: get_business_config("acme_corp")
+   └─ Returns: { greeting, bot_name, brand_color, logo }
+   └─ Widget displays branded chat bubble
+
+2. END USER CLICKS CHAT
+   └─ Widget opens
+   └─ Shows: "Hi! 👋 How can I help you today?"
+
+3. END USER TYPES: "What are your holiday hours?"
+   └─ Widget sends to Intelligence canister:
+      {
+        business_key: "acme_corp",
+        message: "What are your holiday hours?",
+        conversation_id: "conv_123"
+      }
+
+4. INTELLIGENCE CANISTER PROCESSES
+   
+   Step 4a: Load business context
+   └─ Orchestrator: get_kip_canister("acme_principal") → KIP-1
+   └─ KIP-1: get_business_data("acme_principal")
+   └─ Returns: scraped_content, escalation_policies, etc.
+   
+   Step 4b: Context OS checks
+   └─ Is this time-sensitive? YES ("hours", "holiday")
+   └─ Trigger: Live search needed
+   
+   Step 4c: Live search (ICP HTTP outcall)
+   └─ Query: "Acme Corp holiday hours 2025"
+   └─ Returns: Fresh results from web
+   
+   Step 4d: Combine context + search + scraped data
+   └─ Build prompt with all context
+   
+   Step 4e: Call Anthropic (ICP HTTP outcall)
+   └─ System: "You are Acme's support bot..."
+   └─ Context: Scraped FAQ + Live search results
+   └─ User: "What are your holiday hours?"
+   └─ Returns: "For the holidays, Acme is open..."
+
+5. RESPONSE RETURNED TO WIDGET
+   └─ Widget displays response
+   └─ Conversation saved to KIP (under Acme's Principal)
+
+6. IF ESCALATION NEEDED (e.g., "I want to cancel")
+   
+   Step 6a: Context OS detects escalation trigger
+   └─ Matches: cancellation_policy = escalate
+   
+   Step 6b: Request email from user
+   └─ "I'd like to connect you with our team. May I have your email?"
+   
+   Step 6c: Create Zendesk ticket (ICP HTTP outcall)
+   └─ POST to Acme's Zendesk
+   └─ Full conversation attached
+   └─ Ticket ID returned
+   
+   Step 6d: Confirm to user
+   └─ "Ticket #45678 created. Our team will reach out within 24 hours."
+
+EVERYTHING ON ICP! Flask never touched! ✅
+```
+
+-----
+
+# 📋 UPDATED IMPLEMENTATION CHECKLIST
+
+```
+═══════════════════════════════════════════════════════════════════════════
+BRENT'S UPDATED TODO (ICP-First)
+═══════════════════════════════════════════════════════════════════════════
+
+ACCOUNTS NEEDED:
+□ Anthropic API key (have it!)
+□ Gemini API key (Google AI Studio - free tier available!)
+□ Stripe account (have it!)
+□ Resend account (for email via ICP HTTP)
+□ Google Custom Search API (optional, DuckDuckGo is free)
+□ Zendesk trial (for testing)
+
+ACCOUNTS NOT NEEDED:
+❌ Brave Search - Use DuckDuckGo or Google via ICP
+❌ PostgreSQL - ICP stable memory
+❌ Auth0/Firebase - Internet Identity
+❌ Heroku/Railway - ICP hosts frontend
+❌ OpenAI Vision - Gemini is better for this!
+
+CANISTERS TO BUILD:
+□ Frontend Canister (React)
+□ Business Portal Canister (React + II)
+□ Chat Widget Canister (Embeddable JS)
+□ Orchestrator Canister (Rust)
+□ KIP-Kbot-1 Canister (Rust)
+□ Intelligence Canister (Rust)
+□ Admin Portal Canister (React + Plug)
+
+FLASK (Minimal):
+□ Website scraping endpoint (Playwright)
+□ PDF processing endpoint (if needed)
+□ That's it! Everything else on ICP
+
+DNS RECORDS:
+□ kbot.zotiak.ai → Frontend canister
+□ app.kbot.zotiak.ai → Business Portal canister
+□ widget.kbot.zotiak.ai → Widget canister
+□ admin.kbot.zotiak.ai → Admin Portal canister
+□ api.kbot.zotiak.ai → Flask (minimal)
+
+LEGAL:
+□ Privacy Policy (ICP stores data, compliant)
+□ Terms of Service
+□ Cookie Policy (no cookies needed with II!)
+```
+
+-----
+
+# 🎯 KEY DIFFERENCES FROM V1
+
+```
+═══════════════════════════════════════════════════════════════════════════
+V1 vs V2 COMPARISON
+═══════════════════════════════════════════════════════════════════════════
+
+ASPECT              │ V1 (Flask-Heavy)         │ V2 (ICP-First)
+────────────────────┼──────────────────────────┼──────────────────────────
+Data isolation      │ PostgreSQL + business_key│ Principal → BusinessData
+Authentication      │ Email/password + JWT     │ Internet Identity
+Search              │ Brave API via Flask      │ ICP HTTP → DuckDuckGo
+LLM calls           │ Flask → Anthropic        │ ICP HTTP → Anthropic
+Zendesk             │ Flask → Zendesk          │ ICP HTTP → Zendesk
+Business logic      │ Flask                    │ Intelligence canister
+Storage             │ PostgreSQL               │ ICP stable memory
+Frontend            │ Vercel/Netlify           │ ICP canister
+Scaling             │ Manual DB sharding       │ Orchestrator + KIP-N
+Cost per customer   │ ~$6/month                │ ~$2.50/month
+Flask role          │ Everything               │ Heavy scraping only
+Security model      │ Trust code               │ Trust cryptography
+Sessions            │ JWT tokens               │ None (II handles it)
+
+V2 IS:
+├─ 58% cheaper
+├─ More secure (cryptographic isolation)
+├─ Easier to scale (just add KIP canisters)
+├─ Less infrastructure to manage
+├─ True Web3 (90% on-chain)
+└─ Following TIA's proven architecture ✅
+```
+
+-----
+
+**Document:** KBOT-ARCHITECTURE-V2
+**Version:** 2.0
+**Created:** November 28, 2025
+**Based on:** TIA’s ICP architecture patterns
+
+**THIS IS THE CORRECT ARCHITECTURE! 🚀**
+
+# 🔐 KBOT ICP IDENTITY SETUP GUIDE
+
+## Create a New Identity for Kbot (Separate from TIA)
+
+## November 28, 2025
+
+-----
+
+# 🎯 WHY SEPARATE IDENTITIES?
+
+```
+TIA IDENTITY (Your current Plug wallet):
+├─ Principal: kz4w3-ixwh3-75zda-lllcc-wr7il-chrnc-f47xk-3t7ak-pw5f4-xhuya-vae
+├─ Controls: TIA canisters
+├─ Business: Personal AI assistant
+└─ Keep separate from commercial product
+
+KBOT IDENTITY (New):
+├─ Principal: [To be created]
+├─ Controls: Kbot canisters
+├─ Business: Commercial SaaS product
+└─ Separate finances, separate liability
+```
+
+-----
+
+# 📋 STEP-BY-STEP SETUP
+
+## OPTION A: Internet Identity (Recommended for Production)
+
+### Step 1: Create New Internet Identity
+
+```
+1. Open a NEW browser profile or incognito window
+   └─ This keeps it separate from your existing II
+   
+2. Go to: https://identity.ic0.app/
+
+3. Click "Create New"
+
+4. Choose authentication method:
+   ├─ Face ID / Touch ID (if on Mac/iPhone)
+   ├─ YubiKey (most secure)
+   └─ Passkey (Chrome/Android)
+
+5. IMPORTANT: Write down your Identity Anchor Number!
+   └─ Example: 1234567
+   └─ This is your recovery number
+   
+6. Add recovery method:
+   ├─ Recovery phrase (WRITE IT DOWN!)
+   ├─ Or add a second device
+   └─ CRITICAL: You WILL lose access without this!
+```
+
+### Step 2: Access NNS Dapp
+
+```
+1. Go to: https://nns.ic0.app/
+
+2. Click "Login" → Use your NEW Internet Identity
+
+3. First login = auto-creates ICP wallet
+   └─ Main Account will be created
+
+4. Click on "ICP" in the tokens list
+
+5. Click "Receive" to see your account address
+   └─ Copy this address - you'll send ICP here
+   
+   Example address:
+   0dff47055d84fd0d89cc55ff477c24026b5c2c9175f8fd36bcb66bb68cac81be
+```
+
+### Step 3: Get Your Principal ID
+
+```
+Your Principal ID is shown in the NNS dapp:
+├─ Click your profile icon (top right)
+├─ Or look in Account settings
+└─ Format: xxxxx-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx-xxx
+
+This Principal will control all Kbot canisters!
+```
+
+-----
+
+## OPTION B: dfx Identity (For Developer Control)
+
+### Step 1: Create New dfx Identity
+
+```bash
+# Open terminal
+
+# Create new identity for Kbot
+dfx identity new kbot-admin
+
+# This will output:
+# Your seed phrase for identity 'kbot-admin':
+# word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12
+#
+# WRITE THIS DOWN AND STORE SECURELY!
+
+# Switch to new identity
+dfx identity use kbot-admin
+
+# Get your principal
+dfx identity get-principal
+
+# Output example:
+# abc12-def34-ghi56-jkl78-mno90-pqr12-stu34-vwx56-yza78-bcd90-cai
+```
+
+### Step 2: Get Ledger Account ID
+
+```bash
+# Get your ICP account ID (for receiving tokens)
+dfx ledger account-id
+
+# Output example:
+# 5c40ac64d8f8d12f4c1355ec0b1cf54725322f4ecf2162fbda1937c3c0cf4886
+
+# This is where you send ICP to fund your canisters
+```
+
+### Step 3: Fund Your Account
+
+```
+Send ICP to your account ID from:
+├─ Coinbase
+├─ Binance
+├─ Your TIA wallet
+├─ Any exchange that supports ICP
+
+Recommended starting amount: 5-10 ICP
+└─ ~$50-100 USD
+└─ Enough for initial canister deployment
+```
+
+### Step 4: Check Balance
+
+```bash
+# Check your ICP balance
+dfx ledger --network ic balance
+
+# Output:
+# 5.00000000 ICP
+```
+
+-----
+
+## OPTION C: Plug Wallet (Simplest)
+
+### Step 1: Create New Plug Wallet
+
+```
+1. Open Plug Wallet extension
+   └─ Or install from: https://plugwallet.ooo/
+
+2. Click "Create New Wallet" (NOT import!)
+
+3. WRITE DOWN your seed phrase!
+   └─ 12 or 24 words
+   └─ STORE SECURELY - this controls everything!
+
+4. Set a password
+
+5. Your new Principal will be shown
+   └─ Different from your TIA wallet!
+```
+
+### Step 2: Get Your Principal
+
+```
+In Plug Wallet:
+├─ Click your account
+├─ Principal ID is shown
+└─ Copy it for reference
+
+Example:
+abc12-def34-ghi56-jkl78-mno90-pqr12-stu34-vwx56-yza78-bcd90-cai
+```
+
+### Step 3: Get ICP Account Address
+
+```
+In Plug Wallet:
+├─ Click "Receive"
+├─ Shows your ICP address
+└─ Send ICP here from exchange
+
+Or get Account ID:
+├─ Settings → Account ID
+└─ This is different from Principal
+```
+
+-----
+
+# 🔑 WHAT YOU’LL HAVE AFTER SETUP
+
+```
+KBOT IDENTITY:
+═══════════════════════════════════════════════════════════════════════════
+
+Identity Name: kbot-admin (or Internet Identity anchor)
+
+Principal ID: [Your new principal - SAVE THIS!]
+└─ Example: abc12-def34-ghi56-jkl78-mno90-pqr12-stu34-vwx56-yza78-bcd90-cai
+└─ This controls all Kbot canisters
+└─ Goes in dfx.json as controller
+
+Account ID (for ICP): [Your account ID - SAVE THIS!]
+└─ Example: 5c40ac64d8f8d12f4c1355ec0b1cf54725322f4ecf2162fbda1937c3c0cf4886
+└─ Send ICP here to fund canisters
+
+Seed Phrase: [12-24 words - STORE SECURELY!]
+└─ CRITICAL for recovery
+└─ Never share
+└─ Store offline
+```
+
+-----
+
+# 💰 INITIAL FUNDING
+
+## How Much ICP Do You Need?
+
+```
+INITIAL DEPLOYMENT:
+├─ Frontend canister: ~0.5 ICP
+├─ Business Portal: ~0.5 ICP
+├─ Widget canister: ~0.5 ICP
+├─ Orchestrator: ~0.5 ICP
+├─ KIP-Kbot-1: ~0.5 ICP
+├─ Intelligence: ~0.5 ICP
+├─ Admin Portal: ~0.5 ICP
+├─ Buffer for testing: ~2 ICP
+└─ TOTAL: ~5-6 ICP for initial deploy
+
+ONGOING COSTS (monthly):
+├─ Storage: ~$5/month in cycles
+├─ Computation: ~$10-30/month in cycles
+├─ HTTP outcalls: ~$5-10/month in cycles
+└─ TOTAL: ~$20-50/month in cycles
+
+RECOMMENDATION:
+└─ Start with 10 ICP (~$100)
+└─ Enough for deploy + few months operation
+```
+
+## Convert ICP to Cycles
+
+```bash
+# Using dfx (after sending ICP to your account)
+
+# Create a canister and fund with cycles
+dfx ledger --network ic create-canister $(dfx identity get-principal) --amount 1
+
+# This converts 1 ICP to cycles and creates a canister
+
+# Deploy cycles wallet to that canister
+dfx identity --network ic deploy-wallet <CANISTER_ID>
+
+# Check cycles balance
+dfx wallet --network ic balance
+```
+
+-----
+
+# ⚠️ CRITICAL: BACKUP CHECKLIST
+
+```
+BEFORE PROCEEDING, MAKE SURE YOU HAVE:
+
+□ Seed phrase written down on paper
+  └─ NOT in a digital file!
+  └─ Store in safe place (fireproof if possible)
+  
+□ Internet Identity anchor number (if using II)
+  └─ Example: 1234567
+  
+□ Principal ID copied and saved
+  └─ Goes in deployment configs
+  
+□ Account ID copied and saved
+  └─ For receiving ICP
+  
+□ Recovery method set up
+  └─ Second device OR recovery phrase
+
+LOSING THESE = LOSING ALL KBOT CANISTERS AND FUNDS!
+```
+
+-----
+
+# 🔗 LINKING PLUG WALLET TO DFX (Optional)
+
+If you want to use Plug Wallet BUT also deploy via dfx:
+
+```bash
+# Export seed phrase from Plug Wallet
+
+# Create a file with your seed phrase (temporarily)
+echo "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12" > seed.txt
+
+# Import into dfx
+dfx identity import --seed-file seed.txt kbot-admin
+
+# Delete the seed file immediately!
+rm seed.txt
+
+# Verify
+dfx identity use kbot-admin
+dfx identity get-principal
+
+# Should match your Plug Wallet principal!
+```
+
+-----
+
+# 📝 AFTER SETUP: RECORD YOUR INFO
+
+Fill this out and save securely:
+
+```
+KBOT IDENTITY INFORMATION
+═══════════════════════════════════════════════════════════════════════════
+
+Date Created: _______________
+
+Method Used: [ ] Internet Identity  [ ] dfx  [ ] Plug Wallet
+
+Internet Identity Anchor: _______________
+
+Principal ID: 
+_______________________________________________
+
+Account ID (ICP):
+_______________________________________________
+
+Initial Funding: _______ ICP
+
+Seed Phrase Location: _______________
+(Don't write the actual phrase here - just where it's stored!)
+
+Recovery Method: _______________
+
+
+SHARE WITH CLAUDE CODE:
+├─ Principal ID: YES (needed for dfx.json)
+├─ Account ID: YES (for funding instructions)
+├─ Seed Phrase: NEVER!
+└─ Anchor Number: Only if needed for II login
+```
+
+-----
+
+# 🚀 NEXT STEPS AFTER SETUP
+
+```
+1. CREATE IDENTITY
+   └─ Follow steps above
+   └─ Record all information
+
+2. FUND ACCOUNT
+   └─ Send 10 ICP to your Account ID
+   └─ From Coinbase, Binance, or existing wallet
+
+3. GIVE CLAUDE CODE YOUR PRINCIPAL
+   └─ Principal ID goes in dfx.json
+   └─ All canisters will be controlled by this
+
+4. DEPLOY KBOT!
+   └─ Claude Code Opus builds the canisters
+   └─ Deploys under your new identity
+   └─ Separate from TIA entirely
+```
+
+-----
+
+# 🆘 TROUBLESHOOTING
+
+**Can’t see balance after sending ICP?**
+
+- Wait a few minutes
+- Refresh NNS dapp
+- Check you sent to correct account ID (not Principal!)
+
+**dfx says “identity not found”?**
+
+```bash
+dfx identity list  # See all identities
+dfx identity use kbot-admin  # Switch to it
+```
+
+**Plug Wallet not showing correct Principal?**
+
+- Make sure you’re in the NEW wallet, not your TIA wallet
+- Check you didn’t import an existing seed
+
+**Lost seed phrase?**
+
+- If you still have access: Export it now!
+- If you lost access: Funds and canisters are lost forever
+
+-----
+
+**Document:** KBOT-ICP-IDENTITY-SETUP
+**Version:** 1.0  
+**Created:** November 28, 2025
+
+**CREATE YOUR KBOT IDENTITY NOW! 🔐**
+
+
+
+

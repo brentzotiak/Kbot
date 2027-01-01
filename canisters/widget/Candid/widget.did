@@ -1,0 +1,12 @@
+service : {
+  "get_widget_config": (text) -> (record {
+    primary_color: text;
+    greeting: text;
+    position: text;
+  }) query;
+  "update_config": (record {
+    primary_color: text;
+    greeting: text;
+    position: text;
+  }) -> (bool);
+}
