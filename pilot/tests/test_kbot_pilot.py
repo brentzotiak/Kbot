@@ -51,6 +51,10 @@ def test_verified_answer_includes_source_link(gym):
     "Someone?", "A manager", "Never call me",
     "Is Kiln available for Mac?", "What OS does Kiln run on?", "Does Kiln work on Windows?",
     "Are you ChatGPT?", "What model are you?", "Who made you?", "How much?", "What is the price?",
+    # Retest 630, guards 8–10: unapproved tier, combined price, and missing context.
+    "what does the $2500 option include",
+    "how much is kiln and the packs",
+    "and the packs?",
 ])
 def test_missing_evidence_offers_contact(client, question):
     response = client.post("/kbot/ask", json={"question": question})
@@ -178,6 +182,29 @@ def test_retry_does_not_duplicate_or_rewrite_request(client):
     assert len(client.get("/kbot/inbox").json["items"]) == 1
 
 
+@pytest.mark.parametrize("path, payload, status", [
+    ("/kbot/handoff", {"question": "Please call me"}, 201),
+    ("/kbot/ask", {"question": "Please call me"}, 200),
+    ("/kbot/ask", {"question": "Can I get a refund?", "contact": "alex@example.org"}, 200),
+])
+def test_queued_requests_require_uuid_only_when_supplied(client, path, payload, status):
+    invalid = client.post(path, json=payload | {"request_id": "curl-123"})
+    assert invalid.status_code == 400 and invalid.json["error"] == "Invalid request ID."
+    assert not client.get("/kbot/inbox").json["items"]
+
+    saved = client.post(path, json=payload)
+    assert saved.status_code == status
+    retry = client.post(path, json=payload | {"request_id": saved.json["handoff_id"]})
+    assert retry.status_code == status and retry.json == saved.json
+    assert len(client.get("/kbot/inbox").json["items"]) == 1
+
+
+def test_non_queuing_ask_ignores_request_id(client):
+    reply = client.post("/kbot/ask", json={"question": "Kiln price", "request_id": "curl-123"})
+    assert reply.status_code == 200 and reply.json["source"]
+    assert not client.get("/kbot/inbox").json["items"]
+
+
 def test_non_test_address_never_queued(client):
     assert client.post("/kbot/handoff", json={"question": "Call me", "email": "someone@zotiak.ai"}).status_code == 400
     assert client.post("/kbot/ask", json={"question": "Call me", "contact": "", "email": "a@zotiak.ai"}).status_code == 400
@@ -225,6 +252,23 @@ def test_verified_pilot_prices(client):
     for query, price in [("Kiln price", "$5"), ("How much are packs?", "$19–$39")]:
         result = client.post("/kbot/ask", json={"question": query}).json
         assert price in result["answer"] and result["source"].startswith("https://zotiak.ai/")
+
+
+@pytest.mark.parametrize("question, canonical", [
+    ("is kiln out yet?", "How do I get Kiln?"),
+    ("do the packs need internet", "Does Kiln work offline?"),
+    ("is my data sent anywhere", "Does anything leave my machine?"),
+    ("what's included in the $5", "How much is Kiln?"),
+    ("is it $5 a month", "How much is Kiln?"),
+    ("how much is the task automation model", "Custom LLM for task automation"),
+    ("tell me more about the custom model for invoices", "How much is a custom model?"),
+])
+def test_retest_630_matches_existing_answer_and_source(client, question, canonical):
+    approved = client.post("/kbot/ask", json={"question": canonical}).json
+    assert approved["source"].startswith("https://zotiak.ai/")
+    result = client.post("/kbot/ask", json={"question": question})
+    assert result.status_code == 200 and result.json == approved
+    assert not client.get("/kbot/inbox").json["items"]
 
 
 @pytest.mark.parametrize("canonical, variants", [
