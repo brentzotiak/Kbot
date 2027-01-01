@@ -71,7 +71,7 @@ service memory stays far below the 256 MB cap.
 ```bash
 systemctl disable --now kbot-pilot.service
 rm -f /etc/systemd/system/kbot-pilot.service /etc/nginx/conf.d/kbot-pilot-limit.conf /etc/nginx/kbot-pilot.htpasswd
-# remove the /kbot-pilot locations from sites-enabled/zo
+# remove the /kbot-pilot locations from sites-enabled/rescue
 nginx -t && systemctl reload nginx && systemctl daemon-reload
 ```
 `/opt/kbot-pilot` stays on disk for inspection. rescue, AgentChat, zo, waitlist and
