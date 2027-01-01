@@ -1,4 +1,6 @@
-import sqlite3
+import json
+from pathlib import Path
+from uuid import uuid4
 
 import pytest
 
@@ -6,13 +8,9 @@ from pilot.kbot_pilot import create_app
 
 
 @pytest.fixture
-def app(tmp_path):
-    return create_app({
-        "TESTING": True,
-        "KBOT_DB": str(tmp_path / "kbot.sqlite3"),
-        "INBOX_DB": str(tmp_path / "inbox.sqlite3"),
-        "MIN_MATCH_SCORE": 0.5,
-    })
+def app(tmp_path, monkeypatch):
+    monkeypatch.setenv("KBOT_PILOT_DIR", str(tmp_path))
+    return create_app({"TESTING": True})
 
 
 @pytest.fixture
@@ -20,74 +18,126 @@ def client(app):
     return app.test_client()
 
 
-def add_business(app, business_id, contact_url="https://example.com/contact"):
-    with sqlite3.connect(app.config["KBOT_DB"]) as conn:
-        conn.execute("INSERT INTO businesses (business_id, contact_url) VALUES (?, ?)", (business_id, contact_url))
+@pytest.fixture
+def gym(tmp_path, app):
+    # A second mount deliberately shares the test DB, but not the business.
+    path = tmp_path / "gym.json"
+    path.write_text(json.dumps({
+        "business_id": "gym", "name": "Gym", "revision": "test",
+        "page": "https://gym.example/pricing", "contact": "#contact",
+        "facts": [{
+            "section": "", "questions": ["What is the monthly membership cost?"],
+            "excerpt": "Monthly membership: $25", "answer": "Monthly membership costs $25 per month.",
+        }],
+    }), encoding="utf-8")
+    return create_app({"TESTING": True, "BUSINESS_ID": "gym", "APPROVED_FILE": path})
 
 
-def add_passage(app, business_id, content, source_url):
-    with sqlite3.connect(app.config["KBOT_DB"]) as conn:
-        conn.execute(
-            "INSERT INTO passages (id, business_id, content, source_url) VALUES (?, ?, ?, ?)",
-            (f"passage-{business_id}", business_id, content, source_url),
-        )
-
-
-def test_verified_answer_includes_source_link(app, client):
-    add_business(app, "gym")
-    add_passage(app, "gym", "Monthly membership costs $25 per month.", "https://gym.example/pricing")
-
-    response = client.post("/kbot/ask", json={"question": "What is the monthly membership cost?", "business_id": "gym"})
+def test_verified_answer_includes_source_link(gym):
+    response = gym.test_client().post("/kbot/ask", json={
+        "question": "What is the monthly membership cost?", "business_id": "gym",
+    })
 
     assert response.status_code == 200
     assert response.json["answer"] == "Monthly membership costs $25 per month."
     assert response.json["source"] == "https://gym.example/pricing"
 
 
-def test_missing_evidence_offers_contact(app, client):
-    add_business(app, "shop", "https://shop.example/contact")
-
-    response = client.post("/kbot/ask", json={"question": "Do you offer helicopter lessons?", "business_id": "shop"})
+@pytest.mark.parametrize("question", [
+    "Do you offer helicopter lessons?", "What is the refund policy for Kiln?",
+    "How much is Kiln in 2030?", "Do you have human agents?", "I do not want to talk to a human",
+    "I don't need a human", "Is there a manager discount?", "What are your support hours?",
+])
+def test_missing_evidence_offers_contact(client, question):
+    response = client.post("/kbot/ask", json={"question": question})
 
     assert response.status_code == 200
     assert "contact the business" in response.json["answer"].lower()
-    assert response.json["contact_url"] == "https://shop.example/contact"
+    assert response.json["contact_url"] == "https://zotiak.ai/#about"
     assert response.json["source"] is None
+    assert response.json["handoff"] is False
+    assert not client.get("/kbot/inbox").json["items"]
 
 
-def test_explicit_human_request_queues_handoff_but_greeting_does_not(app, client):
-    greeting = client.post("/kbot/ask", json={"question": "hi"})
+@pytest.mark.parametrize("text", ["hi", "Hi there!", "hello", "Hey KBot", "good morning"])
+def test_greeting_does_not_queue(client, text):
+    greeting = client.post("/kbot/ask", json={"question": text})
     assert greeting.status_code == 200
+    assert greeting.json["answer"].startswith("Hi!")
     assert greeting.json["handoff"] is False
+    assert client.post("/kbot/handoff", json={"question": text}).status_code == 400
+    assert not client.get("/kbot/inbox").json["items"]
 
-    request_human = client.post("/kbot/ask", json={"question": "I want to talk to a human", "business_id": "gym"})
+
+@pytest.mark.parametrize("question", [
+    "I want to talk to a human", "Can I speak to a human?", "Human please!",
+    "I need a person", "Please connect me with an agent", "I’d like to speak with a real person",
+])
+def test_explicit_human_request_queues_handoff(client, question):
+    request_human = client.post("/kbot/ask", json={"question": question})
     assert request_human.status_code == 200
     assert request_human.json["handoff"] is True
 
-    inbox = client.get("/kbot/inbox?business_id=gym")
+    inbox = client.get("/kbot/inbox")
     assert len(inbox.json["items"]) == 1
-    assert inbox.json["items"][0]["question"] == "I want to talk to a human"
+    assert inbox.json["items"][0]["question"] == question
+    assert inbox.json["items"][0]["id"] == request_human.json["handoff_id"]
 
 
-def test_no_cross_business_answers(app, client):
-    add_business(app, "business-a")
-    add_business(app, "business-b")
-    add_passage(app, "business-a", "Business A offers pottery classes on Saturdays.", "https://a.example/classes")
+def test_no_cross_business_answers(client, gym):
+    for caller, query, foreign_id in [
+        (client, "What is the monthly membership cost?", "gym"),
+        (gym.test_client(), "How much is Kiln?", "zotiak"),
+    ]:
+        assert caller.post("/kbot/ask", json={"question": query}).json["source"] is None
+        assert caller.post("/kbot/ask", json={"question": query, "business_id": foreign_id}).status_code == 404
+        assert caller.post("/kbot/handoff", json={"question": "Call me", "business_id": foreign_id}).status_code == 404
+        assert caller.get("/kbot/inbox", query_string={"business_id": foreign_id}).status_code == 404
 
-    response = client.post("/kbot/ask", json={"question": "What pottery classes are offered?", "business_id": "business-b"})
 
-    assert "pottery" not in response.json["answer"].lower()
-    assert response.json["source"] is None
+def test_inbox_read_returns_only_selected_business(client, gym, tmp_path):
+    assert client.post("/kbot/handoff", json={"question": "Please call me"}).status_code == 201
+    assert gym.test_client().post("/kbot/handoff", json={"question": "Need a person"}).status_code == 201
+    reopened = create_app({"TESTING": True}).test_client()
+    inbox = reopened.get("/kbot/inbox")
+    assert inbox.cache_control.no_store
+    assert [item["question"] for item in inbox.json["items"]] == ["Please call me"]
+    assert list(tmp_path.glob("*.sqlite3")) == [tmp_path / "inbox.sqlite3"]
 
 
-def test_inbox_read_returns_only_selected_business(app, client):
-    client.post("/kbot/handoff", json={"question": "Please call me", "business_id": "alpha"})
-    client.post("/kbot/handoff", json={"question": "Need a person", "business_id": "beta"})
+def test_retry_does_not_duplicate_or_rewrite_request(client):
+    payload = {"question": "I need a human", "request_id": str(uuid4())}
+    assert client.post("/kbot/ask", json=payload).json["queued"]
+    assert client.post("/kbot/ask", json=payload).json["queued"]
+    assert client.post("/kbot/ask", json=payload | {"question": "Call me"}).status_code == 409
+    assert len(client.get("/kbot/inbox").json["items"]) == 1
 
-    alpha_inbox = client.get("/kbot/inbox?business_id=alpha")
 
-    assert len(alpha_inbox.json["items"]) == 1
-    assert alpha_inbox.json["items"][0]["question"] == "Please call me"
+def test_non_test_address_never_queued(client):
+    assert client.post("/kbot/handoff", json={"question": "Call me", "email": "someone@zotiak.ai"}).status_code == 400
+    assert client.post("/kbot/ask", json={"question": "Human please someone@zotiak.ai"}).status_code == 400
+    assert client.get("/kbot/inbox").json["items"] == []
+
+
+def test_refresh_rebuilds_index_and_preserves_last_good_answers(gym):
+    client = gym.test_client()
+    question = {"question": "What is the monthly membership cost?"}
+    source = Path(gym.config["APPROVED_FILE"])
+    source.write_text(source.read_text().replace("$25", "$26"))
+    assert "$25" in client.post("/kbot/ask", json=question).json["answer"]
+    assert client.get("/kbot/refresh").json["indexed_passages"] == 1
+    assert "$26" in client.post("/kbot/ask", json=question).json["answer"]
+    snapshot = json.loads(source.read_text())
+    snapshot["facts"] *= 2  # Duplicate unique key after DELETE: transaction must roll back.
+    source.write_text(json.dumps(snapshot))
+    assert client.get("/kbot/refresh").status_code == 503
+    assert "$26" in client.post("/kbot/ask", json=question).json["answer"]
+
+
+def test_verified_pilot_prices(client):
+    for query, price in [("Kiln price", "$5"), ("How much are packs?", "$19–$39")]:
+        result = client.post("/kbot/ask", json={"question": query}).json
+        assert price in result["answer"] and result["source"].startswith("https://zotiak.ai/")
 
 
 def test_get_refresh_and_ask_json_contract(client):

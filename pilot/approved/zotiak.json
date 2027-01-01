@@ -1,0 +1,59 @@
+{
+  "business_id": "zotiak",
+  "name": "Zotiak",
+  "page": "https://zotiak.ai/",
+  "revision": "brentzotiak/zotiak-site@1e6a079be4692b77d546dcf28852245e6a1e515d:index.html",
+  "contact": "#about",
+  "facts": [
+    {
+      "section": "#kiln",
+      "questions": ["What is Kiln?", "Kiln", "Tell me about Kiln", "What does Kiln do?", "What is Zotiak Kiln?", "How does Kiln work?"],
+      "excerpt": "It runs models — the ones you download, and the ones I tune — on your computer, not in somebody's cloud. Installed like any other app: a window, a model picker, no terminal, no account needed to run it.",
+      "answer": "Kiln is a desktop app for running language models on your computer. Pick a model in the app without a terminal or an account.",
+      "short": "Kiln runs language models on your own computer, without a terminal or an account."
+    },
+    {
+      "section": "",
+      "questions": ["How much is Kiln?", "Kiln price", "Kiln pricing", "What does Kiln cost?", "How much does Kiln cost?", "Is Kiln free?", "What's the price of Kiln?", "How much is the app?", "Is Kiln a subscription?"],
+      "excerpt": "Kiln · The desktop app, one price · $5. Pay once. Keep it.",
+      "answer": "Zotiak lists the Kiln desktop app at $5, paid once. Optional model packs are sold separately."
+    },
+    {
+      "section": "",
+      "questions": ["Does it work offline?", "Does Kiln work offline?", "Can I use Kiln offline?", "Is Kiln offline?", "Does Kiln need internet?", "Does Kiln run locally?", "Is Kiln private?"],
+      "excerpt": "The app and the packs run offline on your machine, and nothing stops working when a server of mine goes away.",
+      "answer": "Kiln and its packs work offline on your own machine once installed."
+    },
+    {
+      "section": "#signup",
+      "questions": ["How do I get Kiln?", "Download Kiln", "Where can I download Kiln?", "Is Kiln available?", "Is Kiln available for Windows?", "When will Kiln launch?", "Join the waitlist", "How do I join the waitlist?"],
+      "excerpt": "Get Kiln when it's ready. One email when the Windows build ships. No spam, no newsletter.",
+      "answer": "The site offers a notification for the Windows build. Sign up to get one email when it ships."
+    },
+    {
+      "section": "#kiln",
+      "questions": ["What does Zotiak do?", "What do you do?", "Tell me about Zotiak", "What is Zotiak?", "What do you offer?", "What services do you offer?"],
+      "excerpt": "A host for large language models on your own machine, with fine-tuned models for two things: controlling software, and automating a task.",
+      "answer": "Zotiak builds Kiln for local AI and tunes models for software control and task automation.",
+      "short": "Zotiak builds local AI tools for software control and task automation."
+    },
+    {
+      "section": "#kiln",
+      "questions": ["How much are packs?", "What are Kiln packs?", "How much are Kiln packs?", "What do Kiln packs cost?", "Pack pricing", "Kiln pack pricing", "How much do packs cost?", "How much do Kiln packs cost?"],
+      "excerpt": "Packs, $19–$39. Each tuned model ships as a pack: bought in-app, offline once installed, never a subscription.",
+      "answer": "Kiln packs are tuned models for individual tasks. Zotiak lists them at $19–$39 each, not a subscription."
+    },
+    {
+      "section": "#kiln",
+      "questions": ["Do you train custom models?", "Custom LLM", "Custom models", "How much is a custom model?", "Do you offer custom training?", "Can you automate a task?"],
+      "excerpt": "From $499, and you get the model, the pack and the recipe to retrain it.",
+      "answer": "Zotiak lists custom task training from $499, including the model, pack and retraining recipe."
+    },
+    {
+      "section": "#about",
+      "questions": ["How can I contact Zotiak?", "Contact", "Contact info", "Email", "What is your email?", "How do I contact you?", "Contact Brent", "How do I contact Zotiak?"],
+      "excerpt": "Contact. Email · get to know me on YouTube",
+      "answer": "Brent’s email link is in the Contact section of Zotiak’s website."
+    }
+  ]
+}

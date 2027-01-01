@@ -1,9 +1,4 @@
-"""Small, isolated Flask app for the KBOT website-widget pilot.
-
-The app stores each business's approved answer passages separately and only
-searches the tenant selected by the public widget's business_id. It does not
-send email or access the legacy KBOT backend/database.
-"""
+"""Isolated pilot: one server-selected business per protected mount."""
 
 from __future__ import annotations
 
@@ -17,138 +12,79 @@ from typing import Any
 
 from flask import Flask, jsonify, request, send_from_directory
 
+from . import storage
 
-DEFAULT_BUSINESS_ID = "demo"
-STOP_WORDS = {
-    "a", "an", "and", "are", "as", "at", "be", "by", "do", "does",
-    "for", "from", "how", "i", "in", "is", "it", "of", "on", "or",
-    "our", "the", "this", "to", "we", "what", "when", "where", "who",
-    "with", "you", "your",
-}
-GREETING_RE = re.compile(r"^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening))[.!?\s]*$", re.I)
+
+GREETING_RE = re.compile(r"(?:hi|hello|hey|good (?:morning|afternoon|evening))(?: there| kbot)?")
+PERSON = r"(?:(?:a|an) )?(?:human(?: agent)?|(?:real |live )?(?:person|agent)|representative|manager|someone)"
 HUMAN_REQUEST_RE = re.compile(
-    r"\b(?:"
-    r"(?:i\s+)?(?:want|need|would\s+like)\s+to\s+(?:talk|speak|chat)\s+(?:to|with)\s+"
-    r"(?:a\s+)?(?:human|person|agent|representative|someone)|"
-    r"(?:connect|transfer)\s+me\s+(?:to|with)\s+(?:a\s+)?(?:human|person|agent|representative)|"
-    r"(?:human|real\s+person|representative)\s+(?:please|now)|"
-    r"please\s+(?:call|contact)\s+me"
-    r")\b",
-    re.I,
+    r"(?:(?:hi|hello|hey)(?: there)? )?(?:please )?(?:"
+    r"(?:(?:i )?(?:want|need|would like)(?: to)? |i d like (?:to )?|(?:can|could|may) i )?"
+    rf"(?:(?:talk|speak|chat) (?:to|with) |get |reach )?{PERSON}|"
+    rf"(?:(?:can|could) you )?(?:connect|transfer|put) me (?:to|through to|with) {PERSON}|"
+    r"(?:call|contact) me"
+    r")(?: please| now)?"
 )
+TEST_EMAIL = re.compile(r"[\w.+-]+@(?:example\.(?:com|org|net)|[\w.-]+\.test)", re.I)
 
 
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def _db_path(filename: str) -> Path:
-    data_dir = Path(os.environ.get("KBOT_PILOT_DIR", "/tmp/kbot-pilot-data"))
-    data_dir.mkdir(parents=True, exist_ok=True)
-    return data_dir / filename
-
-
-def _connect(path: Path) -> sqlite3.Connection:
-    conn = sqlite3.connect(path, timeout=10)
-    conn.row_factory = sqlite3.Row
-    return conn
-
-
-def _initialize(app: Flask) -> None:
-    with _connect(app.config["KBOT_DB"]) as conn:
-        conn.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS businesses (
-                business_id TEXT PRIMARY KEY,
-                contact_url TEXT NOT NULL DEFAULT ''
-            );
-            CREATE TABLE IF NOT EXISTS passages (
-                id TEXT PRIMARY KEY,
-                business_id TEXT NOT NULL,
-                content TEXT NOT NULL,
-                source_url TEXT NOT NULL,
-                FOREIGN KEY (business_id) REFERENCES businesses(business_id)
-            );
-            CREATE INDEX IF NOT EXISTS passages_business_idx ON passages(business_id);
-            """
+def _queue_handoff(business, data, question):
+    try:
+        key = str(uuid.UUID(str(data["request_id"]))) if "request_id" in data else str(uuid.uuid4())
+    except ValueError:
+        return jsonify(error="Invalid request ID."), 400
+    with storage.database() as db:
+        inserted = db.execute(
+            "INSERT INTO handoffs (id, business_id, question, created_at) VALUES (?, ?, ?, ?) "
+            "ON CONFLICT(id) DO NOTHING", (key, business, question, _utc_now()),
         )
-    with _connect(app.config["INBOX_DB"]) as conn:
-        conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS handoffs (
-                id TEXT PRIMARY KEY,
-                business_id TEXT NOT NULL,
-                question TEXT NOT NULL,
-                created_at TEXT NOT NULL,
-                status TEXT NOT NULL DEFAULT 'queued'
-            )
-            """
-        )
-        conn.execute("CREATE INDEX IF NOT EXISTS handoffs_business_idx ON handoffs(business_id)")
-
-
-def _business_id(data: dict[str, Any]) -> str:
-    value = data.get("business_id", DEFAULT_BUSINESS_ID)
-    return value.strip() if isinstance(value, str) and value.strip() else DEFAULT_BUSINESS_ID
-
-
-def _terms(text: str) -> set[str]:
-    return {word for word in re.findall(r"[a-z0-9]+", text.lower()) if word not in STOP_WORDS and len(word) > 1}
-
-
-def _contact_url(app: Flask, business_id: str) -> str:
-    with _connect(app.config["KBOT_DB"]) as conn:
-        row = conn.execute("SELECT contact_url FROM businesses WHERE business_id = ?", (business_id,)).fetchone()
-    return row["contact_url"] if row else ""
-
-
-def _queue_handoff(app: Flask, business_id: str, question: str) -> str:
-    handoff_id = str(uuid.uuid4())
-    with _connect(app.config["INBOX_DB"]) as conn:
-        conn.execute(
-            "INSERT INTO handoffs (id, business_id, question, created_at) VALUES (?, ?, ?, ?)",
-            (handoff_id, business_id, question, _utc_now()),
-        )
-    return handoff_id
-
-
-def _best_passage(app: Flask, business_id: str, question: str) -> sqlite3.Row | None:
-    query_terms = _terms(question)
-    if not query_terms:
-        return None
-    with _connect(app.config["KBOT_DB"]) as conn:
-        rows = conn.execute(
-            "SELECT content, source_url FROM passages WHERE business_id = ?", (business_id,)
-        ).fetchall()
-    best = None
-    best_score = 0.0
-    for row in rows:
-        passage_terms = _terms(row["content"])
-        if not passage_terms:
-            continue
-        score = len(query_terms & passage_terms) / len(query_terms)
-        if score > best_score:
-            best, best_score = row, score
-    return best if best_score >= app.config["MIN_MATCH_SCORE"] else None
+        if not inserted.rowcount and not db.execute(
+            "SELECT 1 FROM handoffs WHERE id=? AND business_id=? AND question=?",
+            (key, business, question),
+        ).fetchone():
+            return jsonify(error="Request ID already used."), 409
+    return jsonify(
+        answer="Queued in the pilot test inbox. No email was sent.",
+        source=None, queued=True, handoff=True, handoff_id=key,
+    ), 201 if request.endpoint == "handoff" else 200
 
 
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     app = Flask(__name__, static_folder=None)
+    data_dir = Path(os.environ.get("KBOT_PILOT_DIR") or Path.home() / ".kbot-pilot")
     app.config.update(
-        KBOT_DB=str(_db_path("kbot.sqlite3")),
-        INBOX_DB=str(_db_path("inbox.sqlite3")),
-        MIN_MATCH_SCORE=0.5,
+        INBOX_DB=data_dir / "inbox.sqlite3",
+        BUSINESS_ID="zotiak",
+        APPROVED_FILE=Path(__file__).parent / "approved" / "zotiak.json",
+        MAX_CONTENT_LENGTH=8192,
     )
     if test_config:
         app.config.update(test_config)
-    _initialize(app)
+    business = app.config["BUSINESS_ID"]
+    Path(app.config["INBOX_DB"]).parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with app.app_context():
+        storage.initialize()
+        storage.refresh()
+
+    @app.before_request
+    def check_scope():
+        if any(value != business for value in request.args.getlist("business_id")):
+            return jsonify(error="Unknown business."), 404
+
+    @app.errorhandler(sqlite3.Error)
+    def storage_error(error):
+        return jsonify(error="Pilot storage unavailable. No save confirmed."), 503
 
     @app.get("/")
     def demo_page():
         prefix = request.script_root.rstrip("/")
         return f"""<!doctype html><html><head><meta charset=utf-8><title>KBOT pilot</title></head>
         <body><h1>KBOT pilot</h1><p>Demo widget page.</p>
-        <div id="kbot"></div><script async src="{prefix}/kbot/widget.js" data-business-id="demo"></script>
+        <div id="kbot"></div><script async src="{prefix}/kbot/widget.js" data-business-id="{business}"></script>
         <p><a href="{prefix}/kbot/contact">Contact the business</a></p></body></html>"""
 
     @app.get("/kbot/widget.js")
@@ -161,66 +97,56 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
 
     @app.get("/kbot/refresh")
     def refresh():
-        # Refresh is intentionally a safe readiness endpoint: only already
-        # approved/indexed passages are used; crawling is outside this pilot.
-        with _connect(app.config["KBOT_DB"]) as conn:
-            count = conn.execute("SELECT COUNT(*) AS n FROM passages").fetchone()["n"]
-        return jsonify({"status": "ok", "indexed_passages": count, "refreshed_at": _utc_now()})
+        try:
+            site = storage.refresh()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error):
+            return jsonify(error="Refresh failed. Previous index retained."), 503
+        return jsonify(status="ok", indexed_passages=site["count"],
+                       revision=site["revision"], refreshed_at=_utc_now())
 
     @app.post("/kbot/ask")
+    @app.post("/kbot/handoff", endpoint="handoff")
     def ask():
         data = request.get_json(silent=True)
-        if not isinstance(data, dict) or not isinstance(data.get("question"), str) or not data["question"].strip():
-            return jsonify({"error": "JSON body must include a non-empty question string"}), 400
+        if not isinstance(data, dict) or not isinstance(data.get("question"), str):
+            return jsonify(error="Include a question string."), 400
+        if data.get("business_id", business) != business:
+            return jsonify(error="Unknown business."), 404
         question = data["question"].strip()
-        business_id = _business_id(data)
+        if not 1 <= len(question) <= 500:
+            return jsonify(error="Enter a question of up to 500 characters."), 400
+        if ("email" in data and not TEST_EMAIL.fullmatch(str(data["email"]))) or any(
+            "@" in word and not TEST_EMAIL.fullmatch(word) for word in question.split()
+        ):
+            return jsonify(error="Use test addresses only, e.g. alex@example.com."), 400
 
-        if GREETING_RE.fullmatch(question):
-            return jsonify({"answer": "Hi! How can I help?", "source": None, "handoff": False})
-        if HUMAN_REQUEST_RE.search(question):
-            handoff_id = _queue_handoff(app, business_id, question)
-            return jsonify({
-                "answer": "I’ve queued your request for a person from the business.",
-                "source": None,
-                "handoff": True,
-                "handoff_id": handoff_id,
-            })
+        text = storage.normalize(question)
+        if HUMAN_REQUEST_RE.fullmatch(text):
+            return _queue_handoff(business, data, question)
+        if request.endpoint == "handoff":
+            return jsonify(error="An explicit request for a person is required."), 400
+        if GREETING_RE.fullmatch(text):
+            return jsonify(answer="Hi! How can I help?", source=None, handoff=False)
 
-        passage = _best_passage(app, business_id, question)
+        passage = storage.lookup(question)
         if passage:
-            return jsonify({
-                "answer": passage["content"],
-                "source": passage["source_url"],
-                "handoff": False,
-            })
-        contact = _contact_url(app, business_id)
-        response = {"answer": "I don’t have verified information about that. Please contact the business.", "source": None, "handoff": False}
-        if contact:
-            response["contact_url"] = contact
-        return jsonify(response)
-
-    @app.post("/kbot/handoff")
-    def handoff():
-        data = request.get_json(silent=True)
-        if not isinstance(data, dict) or not isinstance(data.get("question"), str) or not data["question"].strip():
-            return jsonify({"error": "JSON body must include a non-empty question string"}), 400
-        business_id = _business_id(data)
-        handoff_id = _queue_handoff(app, business_id, data["question"].strip())
-        return jsonify({"queued": True, "handoff_id": handoff_id}), 201
+            return jsonify(answer=passage["answer"], source=passage["source"], handoff=False)
+        return jsonify(answer="I don’t have verified information about that. Please contact the business.",
+                       source=None, handoff=False, contact_url=app.config["SITE"]["contact"])
 
     @app.get("/kbot/inbox")
     def inbox():
-        business_id = request.args.get("business_id", DEFAULT_BUSINESS_ID)
-        with _connect(app.config["INBOX_DB"]) as conn:
+        with storage.database() as conn:
             rows = conn.execute(
-                "SELECT id, question, created_at, status FROM handoffs WHERE business_id = ? ORDER BY created_at",
-                (business_id,),
+                "SELECT id, question, created_at, status FROM handoffs WHERE business_id = ? "
+                "ORDER BY created_at DESC LIMIT 100", (business,),
             ).fetchall()
-        return jsonify({"items": [dict(row) for row in rows]})
+        response = jsonify(items=[dict(row) for row in rows])
+        response.cache_control.no_store = True
+        return response
 
     @app.get("/kbot/contact")
     def contact():
-        business_id = request.args.get("business_id", DEFAULT_BUSINESS_ID)
-        return jsonify({"contact_url": _contact_url(app, business_id)})
+        return jsonify(contact_url=app.config["SITE"]["contact"])
 
     return app
