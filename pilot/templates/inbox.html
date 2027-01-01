@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ site.name }} · Test inbox</title>
+  <link rel="stylesheet" href="{{ url_for('widget_assets', filename='pilot.css') }}">
+</head>
+<body>
+  <main class="inbox">
+    <header><strong>{{ site.name }}</strong><a href="{{ url_for('demo_page') }}">Back to pilot</a></header>
+    <h1>Test inbox</h1>
+    <p>Latest 100 requests. No email is sent.</p>
+    {% for item in items %}
+    <article>
+      <small>{{ item.status }}</small> <time>{{ item.created_at[:19].replace('T', ' ') }} UTC</time>
+      <p>{{ item.question }}</p>
+      {% if item.contact %}<p>Test address: {{ item.contact }}</p>{% endif %}
+      <code>{{ item.id }}</code>
+    </article>
+    {% else %}
+    <p>No requests yet. Ask KBot to speak to a person to try it.</p>
+    {% endfor %}
+  </main>
+</body>
+</html>

@@ -48,6 +48,7 @@ def test_verified_answer_includes_source_link(gym):
     "Do you offer helicopter lessons?", "What is the refund policy for Kiln?",
     "How much is Kiln in 2030?", "Do you have human agents?", "I do not want to talk to a human",
     "I don't need a human", "Is there a manager discount?", "What are your support hours?",
+    "Someone?", "Are you a human?", "A manager", "Never call me",
 ])
 def test_missing_evidence_offers_contact(client, question):
     response = client.post("/kbot/ask", json={"question": question})
@@ -73,6 +74,7 @@ def test_greeting_does_not_queue(client, text):
 @pytest.mark.parametrize("question", [
     "I want to talk to a human", "Can I speak to a human?", "Human please!",
     "I need a person", "Please connect me with an agent", "I’d like to speak with a real person",
+    "Can I talk to someone?", "Could you please connect me to a real human?",
 ])
 def test_explicit_human_request_queues_handoff(client, question):
     request_human = client.post("/kbot/ask", json={"question": question, "contact": "test@example.com"})
@@ -118,6 +120,7 @@ def test_retry_does_not_duplicate_or_rewrite_request(client):
 
 def test_non_test_address_never_queued(client):
     assert client.post("/kbot/handoff", json={"question": "Call me", "email": "someone@zotiak.ai"}).status_code == 400
+    assert client.post("/kbot/ask", json={"question": "Call me", "contact": "", "email": "a@zotiak.ai"}).status_code == 400
     assert client.post("/kbot/ask", json={"question": "Human please someone@zotiak.ai"}).status_code == 400
     assert client.get("/kbot/inbox").json["items"] == []
 
@@ -190,6 +193,38 @@ def test_demo_page_keeps_external_mount_prefix(app):
 def test_ask_requires_question_string(client):
     assert client.post("/kbot/ask", json={}).status_code == 400
     assert client.post("/kbot/ask", json={"question": 3}).status_code == 400
+
+
+def test_widget_uses_mounted_assets_and_actions(client):
+    mount = {"SCRIPT_NAME": "/kbot-pilot"}
+    panel = client.get("/kbot/assets/?business_id=zotiak", environ_overrides=mount)
+    assert panel.status_code == 200
+    for asset in ["panel.js", "panel.css"]:
+        assert f'"/kbot-pilot/kbot/assets/{asset}"' in panel.text
+        assert client.get("/kbot/assets/" + asset).status_code == 200
+    for route in ["ask", "handoff"]:
+        assert f'action="/kbot-pilot/kbot/{route}"' in panel.text
+    assert client.get("/kbot/widget.js").mimetype == "application/javascript"
+    assert client.get("/kbot/assets/?business_id=gym").status_code == 404
+    assert client.get("/kbot/contact", headers={"Accept": "text/html"}).location == "https://zotiak.ai/#about"
+
+
+def test_testers_can_view_queued_request_in_browser(client):
+    payload = {"question": "Contact me please", "contact": "alex@example.org"}
+    saved = client.post("/kbot/handoff", json=payload)
+    inbox = client.get("/kbot/inbox", headers={"Accept": "text/html"},
+                       environ_overrides={"SCRIPT_NAME": "/kbot-pilot"})
+    assert inbox.cache_control.no_store and "Accept" in inbox.vary
+    assert 'href="/kbot-pilot/"' in inbox.text
+    assert saved.json["handoff_id"] in inbox.text
+    assert payload["question"] in inbox.text and payload["contact"] in inbox.text
+
+
+def test_unavailable_database_never_confirms_a_save(app, client, tmp_path):
+    app.config["INBOX_DB"] = tmp_path / "missing" / "inbox.sqlite3"
+    response = client.post("/kbot/handoff", json={"question": "Please call me"})
+    assert response.status_code == 503 and "queued" not in response.json
+    assert "https://zotiak.ai/#about" in client.get("/kbot/assets/").text
 
 
 def test_pilot_routes_match_server_contract(app):

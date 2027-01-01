@@ -1,0 +1,14 @@
+body { margin: 0; background: #f4f4eb; color: #153c31; font: 17px/1.6 system-ui; }
+main { padding: 6vh clamp(24px, 7vw, 130px) 110px; max-width: 600px; }
+@media (min-width: 850px) { main:not(.inbox) { width: calc(93vw - 470px); } }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 10vh; }
+header strong { font-size: 23px; letter-spacing: -1px; }
+small { font: 600 11px/1.5 monospace; text-transform: uppercase; letter-spacing: 1.2px;
+  border: 1px solid #a9bbae; padding: 4px 10px; border-radius: 20px; }
+h1 { font: 500 clamp(42px, 5.8vw, 82px)/1.04 Georgia, serif; letter-spacing: -.045em; margin: 0; }
+p { max-width: 440px; }
+aside, article { border-top: 1px solid #bdcabe; margin-top: 28px; padding-top: 10px;
+  color: #456459; max-width: 440px; font-size: 14px; overflow-wrap: anywhere; }
+article { padding-top: 20px; }
+time { margin-left: 6px; font-size: 12px; }
+a { color: inherit; text-underline-offset: 3px; }

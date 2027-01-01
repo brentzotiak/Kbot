@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ site.name }} · KBot pilot</title>
+  <link rel="stylesheet" href="{{ url_for('widget_assets', filename='pilot.css') }}">
+</head>
+<body>
+  <main>
+    <header><strong><a href="{{ site.contact }}" rel="noreferrer">{{ site.name }}{{ '.ai' if site.id == 'zotiak' }}</a></strong><small>KBot pilot</small></header>
+    <h1>Ask KBot<br>about {{ 'Kiln' if site.id == 'zotiak' else site.name }}.</h1>
+    <p>Try “{{ site.prompts[1] if site.prompts|length > 1 else site.prompts[0] }}” and follow the source. Ask about a refund to see what happens when KBot can’t answer.</p>
+    <aside>
+      <p>Use fictional details only. Asking for a person saves a test request.
+        <a href="{{ url_for('inbox') }}">View test inbox</a></p>
+      <p>Reviewers control the answers. Refresh is manual; no website crawl or automatic refresh runs.
+        Phrase generation is not implemented.</p>
+      <a href="{{ url_for('contact') }}">Contact the business</a>
+    </aside>
+  </main>
+  <script async src="{{ url_for('widget_js') }}" data-business-id="{{ site.id }}" data-open></script>
+</body>
+</html>

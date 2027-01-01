@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ site.name }} support · KBot</title>
+  <link rel="stylesheet" href="{{ url_for('widget_assets', filename='panel.css') }}">
+  <script defer src="{{ url_for('widget_assets', filename='panel.js') }}"></script>
+</head>
+<body>
+  <header><b aria-hidden="true">K</b><div><strong>{{ site.name }} support</strong><br>KBOT &nbsp; / &nbsp; TEST MODE</div></header>
+  <main id="history" role="log" aria-label="Messages">
+    <p>Hi! I can answer questions using {{ site.name }}’s website. What would you like to know?</p>
+    <div id="suggestions">
+      {% for prompt in site.prompts %}
+        <button type="button">{{ prompt }}</button>
+      {% endfor %}
+    </div>
+  </main>
+  <footer>
+    <form id="ask" data-business="{{ site.id }}" action="{{ url_for('ask') }}" method="post">
+      <div class="composer">
+        <input name="question" aria-label="Question" placeholder="Ask a question…" maxlength="500" autocomplete="off">
+        <button type="submit" aria-label="Send question">Send</button>
+      </div>
+      <details>
+        <summary>Request a person · test only</summary>
+        <label>Test email (optional)
+          <input name="contact" inputmode="email" maxlength="200" autocomplete="off" placeholder="alex@example.com">
+        </label>
+        <button formaction="{{ url_for('handoff') }}">Queue human request</button>
+        <div>No email is sent. Use fictional details only.</div>
+      </details>
+    </form>
+    <a href="{{ site.contact }}" target="_blank" rel="noopener noreferrer">Contact {{ site.name }} directly</a>
+  </footer>
+</body>
+</html>

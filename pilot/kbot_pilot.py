@@ -10,19 +10,21 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, redirect, render_template, request, send_from_directory
 
 from . import storage
 
 
 GREETING_RE = re.compile(r"(?:hi|hello|hey|good (?:morning|afternoon|evening))(?: there| kbot)?")
-PERSON = r"(?:(?:a|an) )?(?:human(?: agent)?|(?:real |live )?(?:person|agent)|representative|manager|someone)"
+PERSON = r"(?:(?:a|an) )?(?:(?:real |live )?(?:human(?: agent)?|person|agent)|representative|manager|someone)"
 HUMAN_REQUEST_RE = re.compile(
-    r"(?:(?:hi|hello|hey)(?: there)? )?(?:please )?(?:"
-    r"(?:(?:i )?(?:want|need|would like)(?: to)? |i d like (?:to )?|(?:can|could|may) i )?"
-    rf"(?:(?:talk|speak|chat) (?:to|with) |get |reach )?{PERSON}|"
-    rf"(?:(?:can|could) you )?(?:connect|transfer|put) me (?:to|through to|with) {PERSON}|"
-    r"(?:call|contact) me"
+    r"(?:(?:hi|hello|hey)(?: there)? )?(?:"
+    rf"please {PERSON}|{PERSON} (?:please|now)|"
+    rf"(?:please )?(?:(?:i )?(?:want|need|would like)|i d like) {PERSON}|"
+    r"(?:please )?(?:(?:i )?(?:want|need|would like) to |i d like to |(?:can|could|may) i )?"
+    rf"(?:(?:talk|speak|chat) (?:to|with) |get |reach ){PERSON}|"
+    rf"(?:(?:can|could) you )?(?:please )?(?:connect|transfer|put) me (?:to|through to|with) {PERSON}|"
+    r"(?:(?:can|could) you )?(?:please )?(?:call|contact) me"
     r")(?: please| now)?"
 )
 TEST_EMAIL = re.compile(r"[\w.+-]+@(?:example\.(?:com|org|net)|[\w.-]+\.test)", re.I)
@@ -81,16 +83,15 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
 
     @app.get("/")
     def demo_page():
-        prefix = request.script_root.rstrip("/")
-        return f"""<!doctype html><html><head><meta charset=utf-8><title>KBOT pilot</title></head>
-        <body><h1>KBOT pilot</h1><p>Demo widget page.</p>
-        <p>Refresh is manual; no website crawl or automatic refresh runs. Phrase generation is not implemented.</p>
-        <div id="kbot"></div><script async src="{prefix}/kbot/widget.js" data-business-id="{business}"></script>
-        <p><a href="{prefix}/kbot/contact">Contact the business</a></p></body></html>"""
+        return render_template("demo.html", site=app.config["SITE"])
 
     @app.get("/kbot/widget.js")
     def widget_js():
         return send_from_directory(Path(__file__).parent / "assets", "widget.js", mimetype="application/javascript")
+
+    @app.get("/kbot/assets/")
+    def panel():
+        return render_template("panel.html", site=app.config["SITE"])
 
     @app.get("/kbot/assets/<path:filename>")
     def widget_assets(filename: str):
@@ -116,6 +117,8 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         question = data["question"].strip()
         if not 1 <= len(question) <= 500:
             return jsonify(error="Enter a question of up to 500 characters."), 400
+        if "contact" in data and "email" in data and data["contact"] != data["email"]:
+            return jsonify(error="Use one test contact."), 400
         contact = data.get("contact", data.get("email", ""))
         if not isinstance(contact, str) or len(contact) > 200:
             return jsonify(error="Invalid test contact."), 400
@@ -129,7 +132,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         if request.endpoint == "handoff":
             return jsonify(error="An explicit request for a person is required."), 400
         if GREETING_RE.fullmatch(text):
-            return jsonify(answer="Hi! How can I help?", source=None, handoff=False)
+            return jsonify(answer="Hi! How can I help?", source=None, handoff=False, greeting=True)
 
         passage = storage.lookup(question)
         if passage:
@@ -144,12 +147,18 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
                 "SELECT id, question, contact, created_at, status FROM handoffs WHERE business_id = ? "
                 "ORDER BY created_at DESC LIMIT 100", (business,),
             ).fetchall()
-        response = jsonify(items=[dict(row) for row in rows])
+        if request.accept_mimetypes.best_match(["application/json", "text/html"]) == "text/html":
+            response = app.make_response(render_template("inbox.html", items=rows, site=app.config["SITE"]))
+        else:
+            response = jsonify(items=[dict(row) for row in rows])
         response.cache_control.no_store = True
+        response.vary.add("Accept")
         return response
 
     @app.get("/kbot/contact")
     def contact():
+        if request.accept_mimetypes.best_match(["application/json", "text/html"]) == "text/html":
+            return redirect(app.config["SITE"]["contact"])
         return jsonify(contact_url=app.config["SITE"]["contact"])
 
     return app
