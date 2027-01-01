@@ -16,7 +16,7 @@
       <p>Use fictional details only. Asking for a person saves a test request.
         <a href="{{ url_for('inbox') }}">View test inbox</a></p>
       <p>Reviewers control the answers. Refresh is manual; no website crawl or automatic refresh runs.
-        Phrase generation is not implemented.</p>
+        {% if phrasing %}Short replies use approved wording only.{% else %}API phrasing is off.{% endif %}</p>
       <a href="{{ url_for('contact') }}">Contact the business</a>
     </aside>
   </main>

@@ -187,7 +187,7 @@ def test_demo_page_keeps_external_mount_prefix(app):
     assert 'href="/kbot-pilot/kbot/contact"' in response.text
     assert "Refresh is manual" in response.text
     assert "no website crawl or automatic refresh" in response.text
-    assert "Phrase generation is not implemented" in response.text
+    assert "API phrasing is off" in response.text
 
 
 def test_ask_requires_question_string(client):

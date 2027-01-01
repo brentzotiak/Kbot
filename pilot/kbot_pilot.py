@@ -12,7 +12,7 @@ from typing import Any
 
 from flask import Flask, jsonify, redirect, render_template, request, send_from_directory
 
-from . import storage
+from . import phrasing, storage
 
 
 GREETING_RE = re.compile(r"(?:hi|hello|hey|good (?:morning|afternoon|evening))(?: there| kbot)?")
@@ -83,7 +83,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
 
     @app.get("/")
     def demo_page():
-        return render_template("demo.html", site=app.config["SITE"])
+        return render_template("demo.html", site=app.config["SITE"], phrasing=bool(phrasing.monthly_limit()))
 
     @app.get("/kbot/widget.js")
     def widget_js():
@@ -136,7 +136,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
 
         passage = storage.lookup(question)
         if passage:
-            return jsonify(answer=passage["answer"], source=passage["source"], handoff=False)
+            return jsonify(answer=phrasing.answer(passage), source=passage["source"], handoff=False)
         return jsonify(answer="I don’t have verified information about that. Please contact the business.",
                        source=None, handoff=False, contact_url=app.config["SITE"]["contact"])
 

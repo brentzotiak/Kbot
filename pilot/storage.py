@@ -35,6 +35,9 @@ def initialize():
                 status TEXT NOT NULL DEFAULT 'queued'
             );
             CREATE INDEX IF NOT EXISTS handoffs_business_idx ON handoffs(business_id);
+            CREATE TABLE IF NOT EXISTS phrase_budget (
+                month TEXT PRIMARY KEY, reserved_cents INTEGER NOT NULL
+            );
         """)
         columns = {row["name"] for row in db.execute("PRAGMA table_info(handoffs)")}
         if "contact" not in columns:
@@ -88,3 +91,15 @@ def lookup(question):
             SELECT answer, short, source, excerpt FROM answers
             WHERE business_id = ? AND question = ?
         """, (current_app.config["BUSINESS_ID"], normalize(question))).fetchone()
+
+
+def reserve_phrase_call(limit_cents):
+    """Commit one cent before network I/O. Charge even timeouts, across all workers."""
+    with database() as db:
+        result = db.execute("""
+            INSERT INTO phrase_budget (month, reserved_cents)
+            SELECT strftime('%Y-%m', 'now'), 1 WHERE ? >= 1
+            ON CONFLICT(month) DO UPDATE SET reserved_cents = reserved_cents + 1
+            WHERE reserved_cents < ?
+        """, (limit_cents, limit_cents))
+        return result.rowcount == 1
