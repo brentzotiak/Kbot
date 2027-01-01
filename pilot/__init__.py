@@ -1,0 +1,1 @@
+"""KBOT pilot application package."""
