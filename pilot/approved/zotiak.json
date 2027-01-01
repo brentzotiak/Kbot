@@ -54,6 +54,21 @@
       "questions": ["How can I contact Zotiak?", "Contact", "Contact info", "Email", "What is your email?", "How do I contact you?", "Contact Brent", "How do I contact Zotiak?"],
       "excerpt": "Contact. Email · get to know me on YouTube",
       "answer": "Brent’s email link is in the Contact section of Zotiak’s website."
+    },
+    {
+      "section": "#kiln",
+      "questions": ["what is kiln exactly i dont get it", "what is kiln exactly i don t get it", "what is kiln exactly", "what is kiln exactly i dont get", "what is kiln i dont get it", "what is kiln i don t get it", "what is kiln i dont get", "what is kiln i don t get", "i dont get what kiln is", "i don t get what kiln is", "i dont understand what kiln is", "i don t understand what kiln is", "what exactly is kiln", "so what is kiln", "what is kiln really", "explain kiln", "explain kiln simply"],
+      "excerpt": "It runs models — the ones you download, and the ones I tune — on your computer, not in somebody's cloud. … ComfyUI control is planned — queue a workflow from Kiln and watch the result, instead of wiring nodes by hand. … In build, Windows first.",
+      "answer": "Kiln is Zotiak’s Windows-first desktop app, in build, for running language models on your own computer instead of the cloud. Zotiak sells fine-tuned models for software control and task automation. ComfyUI workflow control is planned, not available yet.",
+      "short": "Kiln is Zotiak’s Windows-first desktop app, in build, for running language models on your own computer."
+    },
+    {
+      "section": "",
+      "note": "KBot’s own scope statement, not a quote from the page.",
+      "questions": ["what can you do", "what can you do for me", "what can you do here", "what can this bot do", "what does kbot do", "what does this bot do", "what can i ask you", "what can i ask", "what are you able to do", "how can you help", "how can you help me", "how do you work", "what are you"],
+      "excerpt": "KBot answers questions using the published Zotiak.ai site and links to the source; anything the site does not cover goes to the business contact. KBot cannot run Kiln or control your computer.",
+      "answer": "I answer questions using information on Zotiak.ai and link to the source. If the site doesn’t cover something, I’ll point you to the business; I can’t run Kiln or control your computer.",
+      "short": "I answer questions from Zotiak.ai with a source link. I can’t run Kiln or control your computer."
     }
   ]
 }
