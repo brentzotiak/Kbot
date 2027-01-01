@@ -20,7 +20,7 @@ until the readiness review and Brent's explicit go.
 
 1. `kbot-pilot.service` → `/etc/systemd/system/kbot-pilot.service`
 2. `kbot-pilot.nginx.conf` → zone line in `/etc/nginx/conf.d/kbot-pilot-limit.conf`;
-   location block inside the `app.zotiak.ai` :443 server block (`sites-enabled/zo`)
+   location block inside the `app.zotiak.ai` :443 server block (`sites-enabled/rescue`)
 3. `loadtest.py` — public route check (auth, rate limit) + loopback capacity run.
 
 ## Install steps (on Brent's go)
