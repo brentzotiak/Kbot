@@ -48,7 +48,7 @@ def test_verified_answer_includes_source_link(gym):
     "Do you offer helicopter lessons?", "What is the refund policy for Kiln?",
     "How much is Kiln in 2030?", "Do you have human agents?", "I do not want to talk to a human",
     "I don't need a human", "Is there a manager discount?", "What are your support hours?",
-    "Someone?", "Are you a human?", "A manager", "Never call me",
+    "Someone?", "A manager", "Never call me",
 ])
 def test_missing_evidence_offers_contact(client, question):
     response = client.post("/kbot/ask", json={"question": question})
@@ -86,6 +86,64 @@ def test_explicit_human_request_queues_handoff(client, question):
     assert inbox.json["items"][0]["question"] == question
     assert inbox.json["items"][0]["contact"] == "test@example.com"
     assert inbox.json["items"][0]["id"] == request_human.json["handoff_id"]
+
+
+@pytest.mark.parametrize("question", [
+    "I need to speak with a real person about Kiln pricing",
+    "I want to speak with a real person about a refund",
+    "Could you connect me with an agent regarding the Windows build?",
+    "Can I talk to someone about my order, please?",
+])
+def test_handoff_keeps_the_complete_request_and_topic(client, question):
+    response = client.post("/kbot/handoff", json={"question": question})
+    assert response.status_code == 201 and response.json["queued"]
+    item, = client.get("/kbot/inbox").json["items"]
+    assert item["question"] == question
+    assert item["id"] == response.json["handoff_id"]
+
+
+@pytest.mark.parametrize("question", [
+    "hi", "Is this a bot?", "How much is Kiln?", "Is this a real person?",
+    "Do I need to speak with a real person about a refund?",
+    "I don't want to speak with a real person about Kiln pricing",
+    "What does a real person know about Kiln?", "I need a person or is this enough?",
+])
+def test_handoff_requires_a_request_even_with_contact(client, question):
+    response = client.post("/kbot/handoff", json={"question": question, "contact": "alex@example.org"})
+    assert response.status_code == 400
+    assert not client.get("/kbot/inbox").json["items"]
+
+
+def test_unanswered_question_with_contact_queues_once_across_retries(client):
+    payload = {"question": "Can I get a refund?", "contact": "alex@example.org", "request_id": str(uuid4())}
+    response = client.post("/kbot/ask", json=payload)
+    assert response.status_code == 200 and response.json["handoff"] and response.json["queued"]
+    assert response.json["handoff_id"] == payload["request_id"]
+    retry = client.post("/kbot/ask", json=payload)
+    assert retry.json == response.json
+    for change in [{"question": "What are your hours?"}, {"contact": "pat@example.net"}]:
+        assert client.post("/kbot/ask", json=payload | change).status_code == 409
+    item, = client.get("/kbot/inbox").json["items"]
+    assert item["question"] == payload["question"] and item["contact"] == payload["contact"]
+
+
+def test_unanswered_question_still_requires_valid_contact_and_site(client):
+    payload = {"question": "Can I get a refund?", "contact": "  "}
+    fallback = client.post("/kbot/ask", json=payload)
+    assert not fallback.json["handoff"] and fallback.json["contact_url"] == "https://zotiak.ai/#about"
+    assert client.post("/kbot/ask", json=payload | {"contact": "someone@zotiak.ai"}).status_code == 400
+    assert client.post("/kbot/ask", json=payload | {
+        "contact": "alex@example.org", "business_id": "gym",
+    }).status_code == 404
+    assert not client.get("/kbot/inbox").json["items"]
+
+
+@pytest.mark.parametrize("question", ["hi", "How much is Kiln?", "What can you do?", "What is Kiln exactly?"])
+def test_contact_does_not_escalate_greeting_or_known_answer(client, question):
+    response = client.post("/kbot/ask", json={"question": question, "contact": "alex@example.org"})
+    assert response.json.get("greeting") or response.json["source"]
+    assert not response.json["handoff"]
+    assert not client.get("/kbot/inbox").json["items"]
 
 
 def test_no_cross_business_answers(client, gym):
@@ -165,6 +223,45 @@ def test_verified_pilot_prices(client):
     for query, price in [("Kiln price", "$5"), ("How much are packs?", "$19–$39")]:
         result = client.post("/kbot/ask", json={"question": query}).json
         assert price in result["answer"] and result["source"].startswith("https://zotiak.ai/")
+
+
+@pytest.mark.parametrize("canonical, variants", [
+    ("Does Kiln work offline?", [
+        "Can I run it without internet?", "Can I use Kiln offline?", "Does it work without a connection?",
+        "Is Kiln private?", "Does anything leave my machine?", "Is Kiln private / does anything leave my machine?",
+    ]),
+    ("How much is Kiln?", ["How much does kiln cost?", "Is there a subscription?", "One-time or subscription?"]),
+    ("How much are packs?", [
+        "How much are the model packs?", "Price for the model packs", "How much do the packs cost?",
+        "What are the Kiln packs?", "How much do model packs cost?",
+    ]),
+    ("Do you offer custom training?", [
+        "How much does custom training cost?", "How much is custom training?", "What is the $499 option?",
+        "How do I request a custom model?", "How much is a custom LLM?", "Custom LLM for task automation",
+    ]),
+    ("How do I get Kiln?", [
+        "How do I get on the waitlist?", "When is the Windows build out?", "How do I download Kiln?", "Sign me up",
+    ]),
+    ("How can I contact Zotiak?", ["What is your email address?", "Who do I email?", "How do I reach Brent?"]),
+])
+def test_conversation_variants_match_approved_answer_and_source(client, canonical, variants):
+    approved = client.post("/kbot/ask", json={"question": canonical}).json
+    assert approved["source"].startswith("https://zotiak.ai/")
+    for question in variants:
+        result = client.post("/kbot/ask", json={"question": question, "contact": "tester@example.net"})
+        assert result.json == approved, question
+    assert not client.get("/kbot/inbox").json["items"]
+
+
+@pytest.mark.parametrize("question", [
+    "Is this a real person?", "Am I talking to a bot?", "Is this a bot?", "Are you a human?",
+])
+def test_identity_is_disclosed_without_escalation(client, question):
+    result = client.post("/kbot/ask", json={"question": question, "contact": "alex@example.org"}).json
+    assert "automated assistant" in result["answer"].lower()
+    assert "Zotiak" in result["answer"]
+    assert result["contact_url"] == result["source"] == "https://zotiak.ai/#about"
+    assert not result["handoff"] and not client.get("/kbot/inbox").json["items"]
 
 
 def test_get_refresh_and_ask_json_contract(client):

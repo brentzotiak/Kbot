@@ -14,19 +14,32 @@
     },
     {
       "section": "",
-      "questions": ["How much is Kiln?", "Kiln price", "Kiln pricing", "What does Kiln cost?", "How much does Kiln cost?", "Is Kiln free?", "What's the price of Kiln?", "How much is the app?", "Is Kiln a subscription?"],
+      "questions": [
+        "How much is Kiln?", "Kiln price", "Kiln pricing", "What does Kiln cost?", "How much does Kiln cost?",
+        "Is Kiln free?", "What's the price of Kiln?", "How much is the app?", "Is Kiln a subscription?",
+        "Is there a subscription?", "One-time or subscription?", "Is Kiln one-time or subscription?"
+      ],
       "excerpt": "Kiln · The desktop app, one price · $5. Pay once. Keep it.",
       "answer": "Zotiak lists the Kiln desktop app at $5, paid once. Optional model packs are sold separately."
     },
     {
       "section": "",
-      "questions": ["Does it work offline?", "Does Kiln work offline?", "Can I use Kiln offline?", "Is Kiln offline?", "Does Kiln need internet?", "Does Kiln run locally?", "Is Kiln private?"],
+      "questions": [
+        "Does it work offline?", "Does Kiln work offline?", "Can I use Kiln offline?", "Is Kiln offline?",
+        "Does Kiln need internet?", "Does Kiln run locally?", "Is Kiln private?", "Can I run it without internet?",
+        "Can I run Kiln without internet?", "Does it work without a connection?", "Does anything leave my machine?",
+        "Is Kiln private / does anything leave my machine?"
+      ],
       "excerpt": "The app and the packs run offline on your machine, and nothing stops working when a server of mine goes away.",
       "answer": "Kiln and its packs work offline on your own machine once installed."
     },
     {
       "section": "#signup",
-      "questions": ["How do I get Kiln?", "Download Kiln", "Where can I download Kiln?", "Is Kiln available?", "Is Kiln available for Windows?", "When will Kiln launch?", "Join the waitlist", "How do I join the waitlist?"],
+      "questions": [
+        "How do I get Kiln?", "Download Kiln", "Where can I download Kiln?", "Is Kiln available?",
+        "Is Kiln available for Windows?", "When will Kiln launch?", "Join the waitlist", "How do I join the waitlist?",
+        "How do I get on the waitlist?", "When is the Windows build out?", "How do I download Kiln?", "Sign me up"
+      ],
       "excerpt": "Get Kiln when it's ready. One email when the Windows build ships. No spam, no newsletter.",
       "answer": "The site offers a notification for the Windows build. Sign up to get one email when it ships."
     },
@@ -39,19 +52,33 @@
     },
     {
       "section": "#kiln",
-      "questions": ["How much are packs?", "What are Kiln packs?", "How much are Kiln packs?", "What do Kiln packs cost?", "Pack pricing", "Kiln pack pricing", "How much do packs cost?", "How much do Kiln packs cost?"],
+      "questions": [
+        "How much are packs?", "What are Kiln packs?", "How much are Kiln packs?", "What do Kiln packs cost?",
+        "Pack pricing", "Kiln pack pricing", "How much do packs cost?", "How much do Kiln packs cost?",
+        "How much are the model packs?", "Price for the model packs", "How much do the packs cost?",
+        "What are the Kiln packs?", "How much do model packs cost?", "How much do the model packs cost?"
+      ],
       "excerpt": "Packs, $19–$39. Each tuned model ships as a pack: bought in-app, offline once installed, never a subscription.",
       "answer": "Kiln packs are tuned models for individual tasks. Zotiak lists them at $19–$39 each, not a subscription."
     },
     {
       "section": "#kiln",
-      "questions": ["Do you train custom models?", "Custom LLM", "Custom models", "How much is a custom model?", "Do you offer custom training?", "Can you automate a task?"],
+      "questions": [
+        "Do you train custom models?", "Custom LLM", "Custom models", "How much is a custom model?",
+        "Do you offer custom training?", "Can you automate a task?", "How much does custom training cost?",
+        "How much is custom training?", "What is the $499 option?", "How do I request a custom model?",
+        "How much is a custom LLM?", "Custom LLM for task automation"
+      ],
       "excerpt": "From $499, and you get the model, the pack and the recipe to retrain it.",
       "answer": "Zotiak lists custom task training from $499, including the model, pack and retraining recipe."
     },
     {
       "section": "#about",
-      "questions": ["How can I contact Zotiak?", "Contact", "Contact info", "Email", "What is your email?", "How do I contact you?", "Contact Brent", "How do I contact Zotiak?"],
+      "questions": [
+        "How can I contact Zotiak?", "Contact", "Contact info", "Email", "What is your email?",
+        "How do I contact you?", "Contact Brent", "How do I contact Zotiak?", "What is your email address?",
+        "Who do I email?", "How do I reach Brent?"
+      ],
       "excerpt": "Contact. Email · get to know me on YouTube",
       "answer": "Brent’s email link is in the Contact section of Zotiak’s website."
     },
@@ -69,6 +96,16 @@
       "excerpt": "KBot answers questions using the published Zotiak.ai site and links to the source; anything the site does not cover goes to the business contact. KBot cannot run Kiln or control your computer.",
       "answer": "I answer questions using information on Zotiak.ai and link to the source. If the site doesn’t cover something, I’ll point you to the business; I can’t run Kiln or control your computer.",
       "short": "I answer questions from Zotiak.ai with a source link. I can’t run Kiln or control your computer."
+    },
+    {
+      "section": "#about",
+      "note": "KBot’s own identity disclosure. The link points to Zotiak’s contact section.",
+      "questions": [
+        "Is this a real person?", "Am I talking to a bot?", "Is this a bot?", "Are you a human?",
+        "Are you a real person?", "Are you a bot?", "Am I talking to a real person?", "Is this a human?"
+      ],
+      "excerpt": "KBot answers questions using the published Zotiak.ai site. Contact. Email · get to know me on YouTube",
+      "answer": "I’m KBot, an automated assistant. I answer questions using information from Zotiak’s website. To reach a person, use the contact link below."
     }
   ]
 }

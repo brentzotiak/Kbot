@@ -30,7 +30,7 @@
           <input name="contact" inputmode="email" maxlength="200" autocomplete="off" placeholder="alex@example.com">
         </label>
         <button formaction="{{ url_for('handoff') }}">Queue human request</button>
-        <div>No email is sent. Use fictional details only.</div>
+        <div>With a test email, unanswered questions go to the test inbox. No email is sent. Use fictional details only.</div>
       </details>
     </form>
     <a href="{{ site.contact }}" target="_blank" rel="noopener noreferrer">Contact {{ site.name }} directly</a>

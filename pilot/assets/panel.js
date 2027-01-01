@@ -54,10 +54,10 @@ form.addEventListener('submit', async event => {
     if (result.greeting) historyLog.append(suggestions);
     if (result.source || result.contact_url) {
       const link = document.createElement('a');
-      link.href = result.source || result.contact_url;
+      link.href = result.contact_url || result.source;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = result.source ? 'View source ↗' : 'Contact the business ↗';
+      link.textContent = result.contact_url ? 'Contact the business ↗' : 'View source ↗';
       reply.append(link);
     }
     if (result.queued) {

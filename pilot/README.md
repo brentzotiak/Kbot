@@ -29,9 +29,12 @@ and restores it in the WSGI environment for links, not route matching.
 
 - `POST /kbot/ask` takes `{"question":"How much is Kiln?"}`. Approved question
   variants match after case, punctuation and whitespace normalization. Unknown
-  questions offer direct contact. A greeting never queues a request.
+  questions with a valid test contact queue the question and contact in the
+  inbox; without a contact they offer a direct link instead. Greetings and
+  approved answers, including bot identity, never queue requests.
 - An explicit request such as `{"question":"Please call me","contact":"alex@example.org"}`
-  queues via `/kbot/ask` or `POST /kbot/handoff`. Contact is optional; only
+  queues via `/kbot/ask` or `POST /kbot/handoff`. The latter always requires
+  an explicit request, which can include a topic. Contact is optional; only
   `.test` or `example.com`, `example.org`, `example.net` addresses are accepted.
   A UUID `request_id` makes retries idempotent. `business_id` cannot switch sites.
 - `GET /kbot/inbox` returns the latest 100 requests as JSON, or HTML for browsers.

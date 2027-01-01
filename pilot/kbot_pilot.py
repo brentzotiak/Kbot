@@ -26,6 +26,8 @@ HUMAN_REQUEST_RE = re.compile(
     rf"(?:(?:can|could) you )?(?:please )?(?:connect|transfer|put) me (?:to|through to|with) {PERSON}|"
     r"(?:(?:can|could) you )?(?:please )?(?:call|contact) me"
     r")(?: please| now)?"
+    # Allow a topic after the request, never a request buried in a question or denial.
+    r"(?: (?:about|regarding|concerning|for|to discuss|because|with regard to) .+)?"
 )
 TEST_EMAIL = re.compile(r"[\w.+-]+@(?:example\.(?:com|org|net)|[\w.-]+\.test)", re.I)
 
@@ -136,7 +138,12 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
 
         passage = storage.lookup(question)
         if passage:
-            return jsonify(answer=phrasing.answer(passage), source=passage["source"], handoff=False)
+            reply = dict(answer=phrasing.answer(passage), source=passage["source"], handoff=False)
+            if passage["source"] == app.config["SITE"]["contact"]:
+                reply["contact_url"] = passage["source"]
+            return jsonify(reply)
+        if contact:
+            return _queue_handoff(business, data, question, contact)
         return jsonify(answer="I don’t have verified information about that. Please contact the business.",
                        source=None, handoff=False, contact_url=app.config["SITE"]["contact"])
 

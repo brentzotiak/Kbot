@@ -57,8 +57,21 @@ def test_pilot_browser(browser, tmp_path, width, height):
         assert not app.test_client().get("/kbot/inbox").json["items"]
         frame.locator("summary").click()
         frame.locator("[name=contact]").fill("alex@example.com")
-        frame.get_by_role("button", name="Queue human request").click()
+        question.fill("Am I talking to a bot?")
+        question.press("Enter")
+        expect(log).to_contain_text("automated assistant")
+        expect(log.locator("p").last.get_by_role("link", name="Contact the business")).to_have_attribute(
+            "href", "https://zotiak.ai/#about")
+        assert not app.test_client().get("/kbot/inbox").json["items"]
+        question.fill("Can I get a refund?")
+        question.press("Enter")
         expect(log).to_contain_text("Queued in the pilot test inbox")
+        item, = app.test_client().get("/kbot/inbox").json["items"]
+        assert item["question"] == "Can I get a refund?" and item["contact"] == "alex@example.com"
+        frame.locator("summary").click()
+        expect(frame.locator("[name=contact]")).to_have_value("")
+        frame.get_by_role("button", name="Queue human request").click()
+        expect(log.get_by_text("Queued in the pilot test inbox", exact=False)).to_have_count(2)
         assert frame.locator("body").evaluate("body => body.scrollWidth <= innerWidth")
         box = page.locator("iframe").bounding_box()
         assert box["x"] >= 0 and box["y"] >= 0 and box["x"] + box["width"] <= width
@@ -71,7 +84,8 @@ def test_pilot_browser(browser, tmp_path, width, height):
         expect(frame.get_by_role("link", name="Contact Zotiak directly")).to_be_visible()
         close.click()
         page.get_by_role("link", name="View test inbox").click()
-        expect(page.locator("article")).to_contain_text("alex@example.com")
+        expect(page.locator("article")).to_have_count(2)
+        expect(page.locator("article").filter(has_text="Can I get a refund?")).to_contain_text("alex@example.com")
         assert not errors
     finally:
         page.close()
