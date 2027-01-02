@@ -16,9 +16,8 @@ from . import phrasing, storage
 
 
 SALUTATION = r"(?:hi|hello|hey|good (?:morning|afternoon|evening))(?: there| kbot)?"
-GREETING_RE = re.compile(
-    rf"{SALUTATION}|(?:{SALUTATION} )?(?:is )?(?:anyone|anybody) (?:out )?there"
-)
+PRESENCE = r"(?:is )?(?:anyone|anybody|someone) (?:out )?(?:there|around)|(?:anyone|anybody) around"
+GREETING_RE = re.compile(rf"{SALUTATION}|(?:{SALUTATION} )?{PRESENCE}|{PRESENCE}")
 PERSON = r"(?:(?:a|an) )?(?:(?:real |live )?(?:human(?: agent)?|person|agent)|representative|manager|someone)"
 HUMAN_REQUEST_RE = re.compile(
     r"(?:(?:hi|hello|hey)(?: there)? )?(?:"
