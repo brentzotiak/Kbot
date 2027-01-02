@@ -57,6 +57,10 @@ def test_pilot_browser(browser, tmp_path, width, height):
         assert not app.test_client().get("/kbot/inbox").json["items"]
         frame.locator("summary").click()
         frame.locator("[name=contact]").fill("alex@example.com")
+        question.fill("hi, is anyone there?")
+        question.press("Enter")
+        expect(log.locator("p").last).to_contain_text("How can I help?")
+        assert not app.test_client().get("/kbot/inbox").json["items"]
         question.fill("Am I talking to a bot?")
         question.press("Enter")
         expect(log).to_contain_text("automated assistant")

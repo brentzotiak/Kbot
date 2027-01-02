@@ -15,7 +15,10 @@ from flask import Flask, jsonify, redirect, render_template, request, send_from_
 from . import phrasing, storage
 
 
-GREETING_RE = re.compile(r"(?:hi|hello|hey|good (?:morning|afternoon|evening))(?: there| kbot)?")
+SALUTATION = r"(?:hi|hello|hey|good (?:morning|afternoon|evening))(?: there| kbot)?"
+GREETING_RE = re.compile(
+    rf"{SALUTATION}|(?:{SALUTATION} )?(?:is )?(?:anyone|anybody) (?:out )?there"
+)
 PERSON = r"(?:(?:a|an) )?(?:(?:real |live )?(?:human(?: agent)?|person|agent)|representative|manager|someone)"
 HUMAN_REQUEST_RE = re.compile(
     r"(?:(?:hi|hello|hey)(?: there)? )?(?:"
