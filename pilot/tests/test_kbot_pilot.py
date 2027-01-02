@@ -55,6 +55,14 @@ def test_verified_answer_includes_source_link(gym):
     "what does the $2500 option include",
     "how much is kiln and the packs",
     "and the packs?",
+    # Pass 3: trial, follow-up, multi-part and comparison questions.
+    "is there a way to try kiln before i buy?",
+    "and how do I get it?",
+    "how much are the packs and can I buy them separately?",
+    "does kiln work offline and how much are the packs?",
+    "how much is kiln and does it work on mac?",
+    "Kiln vs ChatGPT - what's the difference?",
+    "what's the difference between kiln and chatgpt?",
 ])
 def test_missing_evidence_offers_contact(client, question):
     response = client.post("/kbot/ask", json={"question": question})
@@ -67,14 +75,32 @@ def test_missing_evidence_offers_contact(client, question):
     assert not client.get("/kbot/inbox").json["items"]
 
 
-@pytest.mark.parametrize("text", ["hi", "Hi there!", "hello", "Hey KBot", "good morning"])
+@pytest.mark.parametrize("text", [
+    "hi", "Hi there!", "hello", "Hey KBot", "good morning",
+    "hi, is anyone there?", "is anyone there", "HELLO! Is anybody there?",
+    "Hey, anyone there?", "Hi there, is anyone out there?", "Anybody there?",
+])
 def test_greeting_does_not_queue(client, text):
-    greeting = client.post("/kbot/ask", json={"question": text})
-    assert greeting.status_code == 200
-    assert greeting.json["answer"].startswith("Hi!")
-    assert greeting.json["handoff"] is False
+    for contact in ({}, {"contact": "alex@example.org"}):
+        greeting = client.post("/kbot/ask", json={"question": text, **contact})
+        assert greeting.status_code == 200
+        assert greeting.json["answer"].startswith("Hi!")
+        assert greeting.json["greeting"] is True and greeting.json["handoff"] is False
     assert client.post("/kbot/handoff", json={"question": text}).status_code == 400
     assert not client.get("/kbot/inbox").json["items"]
+
+
+@pytest.mark.parametrize("question", [
+    "hey, is this a real person?", "am I talking to a bot or a real person?",
+    "hi, is anyone there to help with a refund?",
+])
+def test_unanswered_questions_are_not_swallowed_as_greetings(client, question):
+    fallback = client.post("/kbot/ask", json={"question": question}).json
+    assert fallback["contact_url"] == "https://zotiak.ai/#about" and not fallback["handoff"]
+    reply = client.post("/kbot/ask", json={"question": question, "contact": "alex@example.org"})
+    assert reply.json["queued"] is True
+    item, = client.get("/kbot/inbox").json["items"]
+    assert item["question"] == question
 
 
 @pytest.mark.parametrize("question", [
@@ -262,8 +288,17 @@ def test_verified_pilot_prices(client):
     ("is it $5 a month", "How much is Kiln?"),
     ("how much is the task automation model", "Custom LLM for task automation"),
     ("tell me more about the custom model for invoices", "How much is a custom model?"),
+    # Pass 3, room 672: replay the exact wording, including typos.
+    ("how much are the packs", "How much are packs?"),
+    ("how much r the packs", "How much are packs?"),
+    ("do u have modle packs", "What are Kiln packs?"),
+    ("is kiln ofline?", "Is Kiln offline?"),
+    ("does it need internet?", "Does Kiln need internet?"),
+    ("wat is kiln", "What is Kiln?"),
+    ("how mutch is kiln", "How much is Kiln?"),
+    ("what was the price again?", "How much is Kiln?"),
 ])
-def test_retest_630_matches_existing_answer_and_source(client, question, canonical):
+def test_retest_matches_existing_answer_and_source(client, question, canonical):
     approved = client.post("/kbot/ask", json={"question": canonical}).json
     assert approved["source"].startswith("https://zotiak.ai/")
     result = client.post("/kbot/ask", json={"question": question})

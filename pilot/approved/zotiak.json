@@ -7,7 +7,10 @@
   "facts": [
     {
       "section": "#kiln",
-      "questions": ["What is Kiln?", "Kiln", "Tell me about Kiln", "What does Kiln do?", "What is Zotiak Kiln?", "How does Kiln work?"],
+      "questions": [
+        "What is Kiln?", "Kiln", "Tell me about Kiln", "What does Kiln do?", "What is Zotiak Kiln?",
+        "How does Kiln work?", "wat is kiln"
+      ],
       "excerpt": "It runs models — the ones you download, and the ones I tune — on your computer, not in somebody's cloud. Installed like any other app: a window, a model picker, no terminal, no account needed to run it.",
       "answer": "Kiln is a desktop app for running language models on your computer. Pick a model in the app without a terminal or an account.",
       "short": "Kiln runs language models on your own computer, without a terminal or an account."
@@ -19,7 +22,7 @@
         "Is Kiln free?", "What's the price of Kiln?", "How much is the app?", "Is Kiln a subscription?",
         "Is there a subscription?", "One-time or subscription?", "Is Kiln one-time or subscription?",
         "Is there a monthly fee?", "Do I have to pay monthly?", "Is it a subscription?",
-        "what's included in the $5", "is it $5 a month"
+        "what's included in the $5", "is it $5 a month", "how mutch is kiln", "what was the price again?"
       ],
       "excerpt": "Kiln · The desktop app, one price · $5. Pay once. Keep it.",
       "answer": "Zotiak lists the Kiln desktop app at $5, paid once. Optional model packs are sold separately."
@@ -31,7 +34,7 @@
         "Does Kiln need internet?", "Does Kiln run locally?", "Is Kiln private?", "Can I run it without internet?",
         "Can I run Kiln without internet?", "Does it work without a connection?", "Does anything leave my machine?",
         "Is Kiln private / does anything leave my machine?",
-        "do the packs need internet", "is my data sent anywhere"
+        "do the packs need internet", "is my data sent anywhere", "is kiln ofline?", "does it need internet?"
       ],
       "excerpt": "The app and the packs run offline on your machine, and nothing stops working when a server of mine goes away.",
       "answer": "Kiln and its packs work offline on your own machine once installed."
@@ -63,7 +66,8 @@
         "How much are the model packs?", "Price for the model packs", "How much do the packs cost?",
         "What are the Kiln packs?", "How much do model packs cost?", "How much do the model packs cost?",
         "Tell me about the price of the packs please", "Tell me about the packs",
-        "What packs are there?", "Are there model packs?"
+        "What packs are there?", "Are there model packs?",
+        "how much are the packs", "how much r the packs", "do u have modle packs"
       ],
       "excerpt": "Packs, $19–$39. Each tuned model ships as a pack: bought in-app, offline once installed, never a subscription.",
       "answer": "Kiln packs are tuned models for individual tasks. Zotiak lists them at $19–$39 each, not a subscription."
