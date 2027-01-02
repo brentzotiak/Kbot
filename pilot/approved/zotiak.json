@@ -9,7 +9,7 @@
       "section": "#kiln",
       "questions": [
         "What is Kiln?", "Kiln", "Tell me about Kiln", "What does Kiln do?", "What is Zotiak Kiln?",
-        "How does Kiln work?", "wat is kiln"
+        "How does Kiln work?", "wat is kiln", "what's kiln about"
       ],
       "excerpt": "It runs models — the ones you download, and the ones I tune — on your computer, not in somebody's cloud. Installed like any other app: a window, a model picker, no terminal, no account needed to run it.",
       "answer": "Kiln is a desktop app for running language models on your computer. Pick a model in the app without a terminal or an account.",
@@ -22,7 +22,9 @@
         "Is Kiln free?", "What's the price of Kiln?", "How much is the app?", "Is Kiln a subscription?",
         "Is there a subscription?", "One-time or subscription?", "Is Kiln one-time or subscription?",
         "Is there a monthly fee?", "Do I have to pay monthly?", "Is it a subscription?",
-        "what's included in the $5", "is it $5 a month", "how mutch is kiln", "what was the price again?"
+        "what's included in the $5", "is it $5 a month", "how mutch is kiln", "what was the price again?",
+        "how much is the kiln app?", "how much does the kiln app cost", "price of kiln?",
+        "how muhc is kiln", "is kiln a subscription or one time"
       ],
       "excerpt": "Kiln · The desktop app, one price · $5. Pay once. Keep it.",
       "answer": "Zotiak lists the Kiln desktop app at $5, paid once. Optional model packs are sold separately."
@@ -34,7 +36,8 @@
         "Does Kiln need internet?", "Does Kiln run locally?", "Is Kiln private?", "Can I run it without internet?",
         "Can I run Kiln without internet?", "Does it work without a connection?", "Does anything leave my machine?",
         "Is Kiln private / does anything leave my machine?",
-        "do the packs need internet", "is my data sent anywhere", "is kiln ofline?", "does it need internet?"
+        "do the packs need internet", "is my data sent anywhere", "is kiln ofline?", "does it need internet?",
+        "can i use kiln without internet", "can kiln run without wifi"
       ],
       "excerpt": "The app and the packs run offline on your machine, and nothing stops working when a server of mine goes away.",
       "answer": "Kiln and its packs work offline on your own machine once installed."
@@ -46,14 +49,18 @@
         "Is Kiln available for Windows?", "When will Kiln launch?", "Join the waitlist", "How do I join the waitlist?",
         "How do I get on the waitlist?", "When is the Windows build out?", "How do I download Kiln?", "Sign me up",
         "When does Kiln come out?", "When is Kiln released?", "How can I try Kiln?",
-        "Where do I sign up?", "How do I stay updated?", "is kiln out yet?"
+        "Where do I sign up?", "How do I stay updated?", "is kiln out yet?",
+        "where do i get kiln", "how do I sign up for updates?", "is there a way to get kiln right now"
       ],
       "excerpt": "Get Kiln when it's ready. One email when the Windows build ships. No spam, no newsletter.",
       "answer": "The site offers a notification for the Windows build. Sign up to get one email when it ships."
     },
     {
       "section": "#kiln",
-      "questions": ["What does Zotiak do?", "What do you do?", "Tell me about Zotiak", "What is Zotiak?", "What do you offer?", "What services do you offer?"],
+      "questions": [
+        "What does Zotiak do?", "What do you do?", "Tell me about Zotiak", "What is Zotiak?",
+        "What do you offer?", "What services do you offer?", "what does zotiak make"
+      ],
       "excerpt": "A host for large language models on your own machine, with fine-tuned models for two things: controlling software, and automating a task.",
       "answer": "Zotiak builds Kiln for local AI and tunes models for software control and task automation.",
       "short": "Zotiak builds local AI tools for software control and task automation."
@@ -67,7 +74,8 @@
         "What are the Kiln packs?", "How much do model packs cost?", "How much do the model packs cost?",
         "Tell me about the price of the packs please", "Tell me about the packs",
         "What packs are there?", "Are there model packs?",
-        "how much are the packs", "how much r the packs", "do u have modle packs"
+        "how much are the packs", "how much r the packs", "do u have modle packs",
+        "what do the model packs cost", "wat packs r there", "how much r da packs"
       ],
       "excerpt": "Packs, $19–$39. Each tuned model ships as a pack: bought in-app, offline once installed, never a subscription.",
       "answer": "Kiln packs are tuned models for individual tasks. Zotiak lists them at $19–$39 each, not a subscription."
@@ -82,7 +90,8 @@
         "How much does custom training run?", "What is the price of custom training?",
         "What does a custom model cost?", "How much for a custom model?", "What do I get for $499?",
         "Can you build me a model?", "Do you do custom work?",
-        "how much is the task automation model", "tell me more about the custom model for invoices"
+        "how much is the task automation model", "tell me more about the custom model for invoices",
+        "custom traning cost?", "how much for the $499 custom model"
       ],
       "excerpt": "From $499, and you get the model, the pack and the recipe to retrain it.",
       "answer": "Zotiak lists custom task training from $499, including the model, pack and retraining recipe."
@@ -93,7 +102,7 @@
         "How can I contact Zotiak?", "Contact", "Contact info", "Email", "What is your email?",
         "How do I contact you?", "Contact Brent", "How do I contact Zotiak?", "What is your email address?",
         "Who do I email?", "How do I reach Brent?", "What is Zotiak's email?",
-        "How do I get in touch?", "Contact information"
+        "How do I get in touch?", "Contact information", "how do i email zotiak"
       ],
       "excerpt": "Contact. Email · get to know me on YouTube",
       "answer": "Brent’s email link is in the Contact section of Zotiak’s website."
@@ -112,6 +121,15 @@
       "excerpt": "KBot answers questions using the published Zotiak.ai site and links to the source; anything the site does not cover goes to the business contact. KBot cannot run Kiln or control your computer.",
       "answer": "I answer questions using information on Zotiak.ai and link to the source. If the site doesn’t cover something, I’ll point you to the business; I can’t run Kiln or control your computer.",
       "short": "I answer questions from Zotiak.ai with a source link. I can’t run Kiln or control your computer."
+    },
+    {
+      "section": "#kiln",
+      "questions": [
+        "How does Kiln compare to ChatGPT?", "Kiln vs ChatGPT", "Kiln vs chat GPT",
+        "is Kiln better than ChatGPT", "what's the difference between Kiln and ChatGPT"
+      ],
+      "excerpt": "A host for large language models on your own machine. It runs models — the ones you download, and the ones I tune — on your computer, not in somebody's cloud.",
+      "answer": "Kiln is a host for large language models on your own computer; ChatGPT is an AI service you use online. One runs on your machine, the other in the cloud."
     },
     {
       "section": "#about",

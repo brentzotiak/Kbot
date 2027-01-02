@@ -55,14 +55,16 @@ def test_verified_answer_includes_source_link(gym):
     "what does the $2500 option include",
     "how much is kiln and the packs",
     "and the packs?",
-    # Pass 3: trial, follow-up, multi-part and comparison questions.
+    # Pass 3–4: trial, follow-up without history, mac, multi-part compounds.
     "is there a way to try kiln before i buy?",
     "and how do I get it?",
+    "and the model packs?",
+    "what about offline?",
+    "do you have a mac version?",
     "how much are the packs and can I buy them separately?",
     "does kiln work offline and how much are the packs?",
     "how much is kiln and does it work on mac?",
     "Kiln vs ChatGPT - what's the difference?",
-    "what's the difference between kiln and chatgpt?",
 ])
 def test_missing_evidence_offers_contact(client, question):
     response = client.post("/kbot/ask", json={"question": question})
@@ -79,6 +81,7 @@ def test_missing_evidence_offers_contact(client, question):
     "hi", "Hi there!", "hello", "Hey KBot", "good morning",
     "hi, is anyone there?", "is anyone there", "HELLO! Is anybody there?",
     "Hey, anyone there?", "Hi there, is anyone out there?", "Anybody there?",
+    "is someone there?", "anyone around?", "hey, is someone there?", "hello, anyone around?",
 ])
 def test_greeting_does_not_queue(client, text):
     for contact in ({}, {"contact": "alex@example.org"}):
@@ -297,12 +300,43 @@ def test_verified_pilot_prices(client):
     ("wat is kiln", "What is Kiln?"),
     ("how mutch is kiln", "How much is Kiln?"),
     ("what was the price again?", "How much is Kiln?"),
+    # Pass 4, room 706: exact visitor wording.
+    ("how much is the kiln app?", "How much is Kiln?"),
+    ("how much does the kiln app cost", "How much is Kiln?"),
+    ("price of kiln?", "How much is Kiln?"),
+    ("how muhc is kiln", "How much is Kiln?"),
+    ("is kiln a subscription or one time", "How much is Kiln?"),
+    ("can i use kiln without internet", "Does Kiln work offline?"),
+    ("can kiln run without wifi", "Does Kiln work offline?"),
+    ("what do the model packs cost", "How much are packs?"),
+    ("wat packs r there", "What are Kiln packs?"),
+    ("how much r da packs", "How much are packs?"),
+    ("custom traning cost?", "Do you offer custom training?"),
+    ("how much for the $499 custom model", "What is the $499 option?"),
+    ("where do i get kiln", "How do I get Kiln?"),
+    ("how do I sign up for updates?", "Join the waitlist"),
+    ("is there a way to get kiln right now", "How do I get Kiln?"),
+    ("what's kiln about", "What is Kiln?"),
+    ("what does zotiak make", "What does Zotiak do?"),
+    ("how do i email zotiak", "How can I contact Zotiak?"),
 ])
 def test_retest_matches_existing_answer_and_source(client, question, canonical):
     approved = client.post("/kbot/ask", json={"question": canonical}).json
     assert approved["source"].startswith("https://zotiak.ai/")
     result = client.post("/kbot/ask", json={"question": question})
     assert result.status_code == 200 and result.json == approved
+    assert not client.get("/kbot/inbox").json["items"]
+
+
+@pytest.mark.parametrize("question", [
+    "Kiln vs ChatGPT", "Kiln vs chat GPT", "is Kiln better than ChatGPT",
+    "what's the difference between Kiln and ChatGPT",
+])
+def test_kiln_vs_chatgpt_comparison_matches_brent_wording(client, question):
+    canonical = client.post("/kbot/ask", json={"question": "How does Kiln compare to ChatGPT?"}).json
+    assert canonical["source"] == "https://zotiak.ai/#kiln"
+    assert "your own computer" in canonical["answer"] and "online" in canonical["answer"]
+    assert client.post("/kbot/ask", json={"question": question}).json == canonical
     assert not client.get("/kbot/inbox").json["items"]
 
 
